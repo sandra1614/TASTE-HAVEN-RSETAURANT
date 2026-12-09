@@ -1,458 +1,2209 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NG">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Taste Haven Restaurant serves delicious meals made with love. Explore our menu and order today.">
-  <title>Taste Haven Restaurant | Good Food, Great Moments</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover delicious Nigerian meals, freshly prepared with quality ingredients. Explore our menu and order online.">
+
+    <meta name="theme-color" content="#123c2c">
+
+    <title>Taste Haven | Authentic Nigerian Flavours</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Main JavaScript -->
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="header">
-    <nav class="navbar container">
-      <a href="#home" class="logo">Taste<span>Haven</span></a>
+    <!-- ==============================
+         ANNOUNCEMENT BAR
+    =============================== -->
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">
-        ☰
-      </button>
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <p>
+                <i class="fa-solid fa-bowl-food"></i>
+                Freshly prepared Nigerian meals, made with love.
+            </p>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#menu">Our Menu</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <a href="#menu" class="nav-button">Order Now</a>
-    </nav>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="hero" id="home">
-    <div class="hero-content container">
-      <p class="eyebrow">WELCOME TO TASTE HAVEN</p>
-      <h1>Good Food.<br><span>Great Moments.</span></h1>
-      <p>
-        Enjoy delicious meals, fresh ingredients and unforgettable
-        dining experiences.
-      </p>
-      <a href="#menu" class="main-button">Explore Our Menu</a>
-    </div>
-  </section>
-
-  <!-- SPECIAL DISCOUNT BANNER -->
-  <section class="discount-section">
-    <div class="discount-content container">
-
-      <div class="discount-text">
-        <p class="eyebrow">SPECIAL OFFER</p>
-        <h2>Enjoy <span>20% OFF</span></h2>
-        <h3>Your First Order!</h3>
-
-        <p>
-          Enjoy delicious meals at a special price.
-          Order today and treat yourself!
-        </p>
-
-        <a href="#menu" class="main-button">Order Now</a>
-
-        <small>*Sample promotion for this portfolio website.</small>
-      </div>
-
-      <div class="discount-image">
-        <img
-          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
-          alt="Delicious beef burger">
-      </div>
-
-    </div>
-  </section>
-
-  <!-- MENU SECTION -->
-  <section class="menu-section section-padding" id="menu">
-    <div class="container">
-
-      <div class="section-heading">
-        <p class="eyebrow">OUR SPECIALTIES</p>
-        <h2>Explore Our Menu</h2>
-        <p>Freshly prepared meals made to satisfy your cravings.</p>
-      </div>
-
-      <!-- MENU FILTERS -->
-      <div class="menu-filters">
-        <button class="filter-btn active" data-filter="all">All Meals</button>
-        <button class="filter-btn" data-filter="main">Main Dishes</button>
-        <button class="filter-btn" data-filter="salad">Salads</button>
-        <button class="filter-btn" data-filter="dessert">Desserts</button>
-      </div>
-
-      <!-- SHOPPING CART -->
-      <div class="cart-summary">
-        <h3>🛒 Your Order</h3>
-
-        <div id="cartItems">
-          <p>Your cart is empty.</p>
+            <a href="#menu">
+                Explore Our Menu
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
+    </div>
 
-        <p>Items: <span id="cartCount">0</span></p>
-        <p>Total: $<span id="cartTotal">0.00</span></p>
 
-        <!-- CUSTOMER DELIVERY DETAILS -->
-        <div class="customer-checkout">
-          <h3>Delivery Details</h3>
+    <!-- ==============================
+         HEADER / NAVIGATION
+    =============================== -->
 
-          <label for="customerName">Full Name</label>
-          <input type="text" id="customerName"
-            placeholder="Enter your full name" required>
+    <header class="header" id="header">
 
-          <label for="customerPhone">Phone Number</label>
-          <input type="tel" id="customerPhone"
-            placeholder="Enter your phone number" required>
+        <nav class="navbar container">
 
-          <label for="customerAddress">Delivery Address</label>
-          <textarea id="customerAddress"
-            placeholder="Enter your full delivery address" required></textarea>
+            <a href="#home" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </span>
 
-          <label for="customerNote">Special Instructions (Optional)</label>
-          <textarea id="customerNote"
-            placeholder="Any extra instructions?"></textarea>
-        </div>
+                <span class="logo-text">
+                    Taste<span>Haven</span>
+                    <small>GOOD FOOD, GREAT MOMENTS</small>
+                </span>
+            </a>
 
-        <button id="clearCartButton" class="remove-btn">
-          Clear Cart
-        </button>
 
-        <button id="checkoutButton" class="main-button">
-          Checkout on WhatsApp
-        </button>
-      </div>
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
 
-      <!-- FOOD MENU -->
-      <div class="menu-grid">
+                <i class="fa-solid fa-bars"></i>
 
-        <!-- SALAD -->
-        <article class="food-card" data-category="salad">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
-            alt="Fresh vegetable salad">
-          <div class="food-info">
-            <h3>Fresh Garden Salad</h3>
-            <p>Fresh vegetables with a delicious dressing.</p>
-            <div class="food-bottom">
-              <span class="price">$12.00</span>
-              <button class="order-button" data-food="Fresh Garden Salad" data-price="12">
-                Add to Cart
-              </button>
+            </button>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home" class="nav-link">Home</a></li>
+
+                <li><a href="#menu" class="nav-link">Our Menu</a></li>
+
+                <li><a href="#about" class="nav-link">Our Story</a></li>
+
+                <li><a href="#specials" class="nav-link">Specials</a></li>
+
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+
+            </ul>
+
+
+            <div class="nav-actions">
+
+                <button class="cart-icon-button"
+                        id="openCartButton"
+                        aria-label="Open shopping cart">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span class="cart-badge" id="cartBadge">0</span>
+
+                </button>
+
+                <a href="#menu" class="nav-order-button">
+                    Order Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
             </div>
-          </div>
-        </article>
 
-        <!-- BURGER -->
-        <article class="food-card" data-category="main">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
-            alt="Delicious beef burger">
-          <div class="food-info">
-            <h3>Classic Beef Burger</h3>
-            <p>Juicy beef burger with fresh toppings.</p>
-            <div class="food-bottom">
-              <span class="price">$15.00</span>
-              <button class="order-button" data-food="Classic Beef Burger" data-price="15">
-                Add to Cart
-              </button>
+        </nav>
+
+    </header>
+
+
+
+    <main>
+
+
+        <!-- ==============================
+             HERO SECTION
+        =============================== -->
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        <i class="fa-solid fa-star"></i>
+                        A TASTE OF NIGERIA
+                    </span>
+
+
+                    <h1>
+                        Real Nigerian
+                        Flavours.
+
+                        <span>
+                            Unforgettable
+                            Moments.
+                        </span>
+                    </h1>
+
+
+                    <p>
+                        From irresistible party jollof to delicious
+                        traditional soups, enjoy freshly prepared
+                        Nigerian meals made to bring people together.
+                    </p>
+
+
+                    <div class="hero-buttons">
+
+                        <a href="#menu" class="primary-button">
+                            Explore Our Menu
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+
+                        <a href="#about" class="secondary-button">
+                            Discover Our Story
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-trust">
+
+                        <div class="hero-trust-item">
+                            <i class="fa-solid fa-leaf"></i>
+
+                            <span>
+                                Fresh Ingredients
+                            </span>
+                        </div>
+
+
+                        <div class="hero-trust-item">
+                            <i class="fa-solid fa-fire-burner"></i>
+
+                            <span>
+                                Freshly Prepared
+                            </span>
+                        </div>
+
+
+                        <div class="hero-trust-item">
+                            <i class="fa-solid fa-heart"></i>
+
+                            <span>
+                                Made With Love
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-          </div>
-        </article>
 
-        <!-- PASTA -->
-        <article class="food-card" data-category="main">
-          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
-            alt="Italian pasta">
-          <div class="food-info">
-            <h3>Italian Pasta</h3>
-            <p>Delicious pasta prepared with rich sauce.</p>
-            <div class="food-bottom">
-              <span class="price">$18.00</span>
-              <button class="order-button" data-food="Italian Pasta" data-price="18">
-                Add to Cart
-              </button>
+
+            <a href="#menu" class="hero-scroll">
+                Scroll to explore
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+        </section>
+
+
+
+
+        <!-- ==============================
+             BENEFITS SECTION
+        =============================== -->
+
+        <section class="benefits-section">
+
+            <div class="container benefits-grid">
+
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+
+                    <div>
+                        <h3>Quality Meals</h3>
+
+                        <p>
+                            Delicious meals prepared with care.
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+
+                    <div>
+                        <h3>Easy Ordering</h3>
+
+                        <p>
+                            Place your order from anywhere.
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+
+                    <div>
+                        <h3>WhatsApp Checkout</h3>
+
+                        <p>
+                            Send your order directly to us.
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div>
+                        <h3>Made With Love</h3>
+
+                        <p>
+                            Great food for every occasion.
+                        </p>
+                    </div>
+
+                </div>
+
+
             </div>
-          </div>
-        </article>
 
-        <!-- RICE -->
-        <article class="food-card" data-category="main">
-          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
-            alt="Healthy rice bowl">
-          <div class="food-info">
-            <h3>Special Rice Bowl</h3>
-            <p>A tasty combination of rice and fresh ingredients.</p>
-            <div class="food-bottom">
-              <span class="price">$14.00</span>
-              <button class="order-button" data-food="Special Rice Bowl" data-price="14">
-                Add to Cart
-              </button>
+        </section>
+
+
+
+
+        <!-- ==============================
+             FOOD CATEGORIES
+        =============================== -->
+
+        <section class="categories-section section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        EXPLORE OUR SELECTION
+                    </span>
+
+                    <h2>
+                        What Are You Craving Today?
+                    </h2>
+
+                    <p>
+                        Discover your favourite Nigerian dishes
+                        and something new to enjoy.
+                    </p>
+
+                </div>
+
+
+
+                <div class="categories-grid">
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="rice">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700&auto=format&fit=crop&q=85"
+                            alt="Rice meal with vegetables and chicken">
+
+                        <div class="category-overlay">
+                            <h3>Rice Dishes</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="swallow">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=85"
+                            alt="Traditional soup and food platter">
+
+                        <div class="category-overlay">
+                            <h3>Soups & Swallow</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="grills">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1532634896-26909d0d4b43?w=700&auto=format&fit=crop&q=85"
+                            alt="Grilled meat food platter">
+
+                        <div class="category-overlay">
+                            <h3>Grills & Proteins</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="small-chops">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&auto=format&fit=crop&q=85"
+                            alt="Samosas and assorted snacks">
+
+                        <div class="category-overlay">
+                            <h3>Small Chops</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="drinks">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&auto=format&fit=crop&q=85"
+                            alt="Refreshing fruit drinks">
+
+                        <div class="category-overlay">
+                            <h3>Drinks</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+
+                    <a href="#menu"
+                       class="category-card"
+                       data-category-link="desserts">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700&auto=format&fit=crop&q=85"
+                            alt="Vanilla ice cream dessert">
+
+                        <div class="category-overlay">
+                            <h3>Desserts</h3>
+                            <span>Explore meals <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+
+                    </a>
+
+
+                </div>
+
             </div>
-          </div>
-        </article>
 
-        <!-- DESSERT -->
-        <article class="food-card" data-category="dessert">
-          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700"
-            alt="Ice cream dessert">
-          <div class="food-info">
-            <h3>Vanilla Ice Cream</h3>
-            <p>Creamy and refreshing dessert.</p>
-            <div class="food-bottom">
-              <span class="price">$8.00</span>
-              <button class="order-button" data-food="Vanilla Ice Cream" data-price="8">
-                Add to Cart
-              </button>
+        </section>
+
+
+
+
+        <!-- ==============================
+             FOOD MENU SECTION
+        =============================== -->
+
+        <section class="menu-section section-padding" id="menu">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        FRESH FROM OUR KITCHEN
+                    </span>
+
+                    <h2>
+                        Explore Our Menu
+                    </h2>
+
+                    <p>
+                        Your favourite meals, prepared fresh
+                        and served with love.
+                    </p>
+
+                </div>
+
+
+
+                <!-- MENU SEARCH -->
+
+                <div class="menu-search-container">
+
+                    <div class="menu-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="foodSearch"
+                            placeholder="Search for jollof rice, chicken, soup..."
+                            aria-label="Search food menu">
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- MENU FILTERS -->
+
+                <div class="menu-filters" id="menuFilters">
+
+                    <button class="filter-btn active" data-filter="all">
+                        All Meals
+                    </button>
+
+                    <button class="filter-btn" data-filter="rice">
+                        Rice Dishes
+                    </button>
+
+                    <button class="filter-btn" data-filter="swallow">
+                        Soups & Swallow
+                    </button>
+
+                    <button class="filter-btn" data-filter="grills">
+                        Grills
+                    </button>
+
+                    <button class="filter-btn" data-filter="small-chops">
+                        Small Chops
+                    </button>
+
+                    <button class="filter-btn" data-filter="drinks">
+                        Drinks
+                    </button>
+
+                    <button class="filter-btn" data-filter="desserts">
+                        Desserts
+                    </button>
+
+                </div>
+
+
+
+
+                <!-- FOOD CARDS -->
+
+                <div class="menu-grid" id="menuGrid">
+
+
+                    <!-- JOLLOF RICE -->
+
+                    <article class="food-card" data-category="rice">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&auto=format&fit=crop&q=85"
+                                alt="Jollof rice meal with vegetables"
+                                loading="lazy">
+
+                            <span class="food-tag">
+                                Customer Favourite
+                            </span>
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                RICE DISHES
+                            </span>
+
+                            <h3>Party Jollof Rice</h3>
+
+                            <p>
+                                Smoky Nigerian-style jollof rice
+                                served with delicious sides.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦3,500
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Party Jollof Rice"
+                                    data-price="3500">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- FRIED RICE -->
+
+                    <article class="food-card" data-category="rice">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&auto=format&fit=crop&q=85"
+                                alt="Fried rice with vegetables and chicken"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                RICE DISHES
+                            </span>
+
+                            <h3>Nigerian Fried Rice</h3>
+
+                            <p>
+                                Colourful vegetable fried rice
+                                prepared with delicious seasoning.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦4,000
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Nigerian Fried Rice"
+                                    data-price="4000">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- JOLLOF AND CHICKEN -->
+
+                    <article class="food-card" data-category="rice">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=85"
+                                alt="Rice bowl with vegetables and protein"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                RICE DISHES
+                            </span>
+
+                            <h3>Special Rice Bowl</h3>
+
+                            <p>
+                                A satisfying rice meal with
+                                fresh vegetables and tasty toppings.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦4,500
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Special Rice Bowl"
+                                    data-price="4500">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- EGUSI SOUP -->
+
+                    <article class="food-card" data-category="swallow">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800&auto=format&fit=crop&q=85"
+                                alt="Traditional Nigerian soup meal"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                SOUPS & SWALLOW
+                            </span>
+
+                            <h3>Egusi Soup</h3>
+
+                            <p>
+                                Rich melon seed soup prepared
+                                with traditional Nigerian flavours.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦5,000
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Egusi Soup"
+                                    data-price="5000">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- AMALA -->
+
+                    <article class="food-card" data-category="swallow">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800&auto=format&fit=crop&q=85"
+                                alt="Traditional soup and swallow meal"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                SOUPS & SWALLOW
+                            </span>
+
+                            <h3>Amala & Ewedu</h3>
+
+                            <p>
+                                Traditional amala served with
+                                ewedu, gbegiri and assorted meat.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦5,500
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Amala and Ewedu"
+                                    data-price="5500">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- GRILLED CHICKEN -->
+
+                    <article class="food-card" data-category="grills">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1532634896-26909d0d4b43?w=800&auto=format&fit=crop&q=85"
+                                alt="Grilled chicken meal"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                GRILLS & PROTEINS
+                            </span>
+
+                            <h3>Grilled Chicken</h3>
+
+                            <p>
+                                Juicy grilled chicken seasoned
+                                with delicious spices.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦4,500
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Grilled Chicken"
+                                    data-price="4500">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- GRILLED FISH -->
+
+                    <article class="food-card" data-category="grills">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&auto=format&fit=crop&q=85"
+                                alt="Grilled fish served with vegetables"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                GRILLS & PROTEINS
+                            </span>
+
+                            <h3>Grilled Fish</h3>
+
+                            <p>
+                                Fresh fish grilled and seasoned
+                                for a delicious meal.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦7,500
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Grilled Fish"
+                                    data-price="7500">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- SMALL CHOPS -->
+
+                    <article class="food-card" data-category="small-chops">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=85"
+                                alt="Samosas and assorted finger foods"
+                                loading="lazy">
+
+                            <span class="food-tag">
+                                Perfect For Sharing
+                            </span>
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                SMALL CHOPS
+                            </span>
+
+                            <h3>Small Chops Platter</h3>
+
+                            <p>
+                                A tasty assortment of finger foods
+                                perfect for sharing.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦6,000
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Small Chops Platter"
+                                    data-price="6000">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- CHAPMAN -->
+
+                    <article class="food-card" data-category="drinks">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop&q=85"
+                                alt="Refreshing cold fruit drink"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                DRINKS
+                            </span>
+
+                            <h3>Refreshing Chapman</h3>
+
+                            <p>
+                                A refreshing fruit-based drink
+                                served chilled.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦2,000
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Chapman"
+                                    data-price="2000">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <!-- PARFAIT -->
+
+                    <article class="food-card" data-category="desserts">
+
+                        <div class="food-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&auto=format&fit=crop&q=85"
+                                alt="Fresh fruit and yoghurt parfait"
+                                loading="lazy">
+
+                        </div>
+
+
+                        <div class="food-info">
+
+                            <span class="food-category">
+                                DESSERTS
+                            </span>
+
+                            <h3>Fruit Parfait</h3>
+
+                            <p>
+                                Creamy yoghurt layered with
+                                fresh fruits and crunchy toppings.
+                            </p>
+
+
+                            <div class="food-bottom">
+
+                                <span class="food-price">
+                                    ₦3,000
+                                </span>
+
+                                <button
+                                    class="add-to-cart-btn"
+                                    data-food="Fruit Parfait"
+                                    data-price="3000">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                </div>
+
+
+
+                <div class="menu-empty-state" id="menuEmptyState" hidden>
+
+                    <i class="fa-solid fa-bowl-food"></i>
+
+                    <h3>No meals found</h3>
+
+                    <p>
+                        Try another search or select a different category.
+                    </p>
+
+                </div>
+
+
+
+                <div class="menu-footer">
+
+                    <p>
+                        Can't find what you're craving?
+                    </p>
+
+                    <a href="#contact">
+                        Contact us for special orders
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
             </div>
-          </div>
-        </article>
 
-        <!-- CHICKEN -->
-        <article class="food-card" data-category="main">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
-            alt="Delicious chicken meal">
-          <div class="food-info">
-            <h3>Special Chicken Meal</h3>
-            <p>Tender chicken served with fresh sides.</p>
-            <div class="food-bottom">
-              <span class="price">$20.00</span>
-              <button class="order-button" data-food="Special Chicken Meal" data-price="20">
-                Add to Cart
-              </button>
+        </section>
+
+
+
+
+        <!-- ==============================
+             SPECIAL OFFER SECTION
+        =============================== -->
+
+        <section class="special-section" id="specials">
+
+            <div class="container special-container">
+
+
+                <div class="special-content">
+
+                    <span class="special-label">
+                        <i class="fa-solid fa-gift"></i>
+                        SPECIAL COMBO
+                    </span>
+
+
+                    <h2>
+                        Good Food Is
+                        Better When
+                        <span>Shared.</span>
+                    </h2>
+
+
+                    <p>
+                        Bring your favourite people together
+                        with our delicious food packages.
+                        Perfect for family meals, celebrations
+                        and special occasions.
+                    </p>
+
+
+                    <a href="#menu" class="primary-button">
+                        Explore Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="special-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=85"
+                        alt="Delicious food spread for sharing"
+                        loading="lazy">
+
+                </div>
+
+
             </div>
-          </div>
-        </article>
 
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <!-- ABOUT SECTION -->
-  <section class="about-section section-padding" id="about">
-    <div class="container about-grid">
 
-      <div class="about-image">
-        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900"
-          alt="Restaurant dining experience">
-      </div>
 
-      <div class="about-content">
-        <p class="eyebrow">OUR STORY</p>
-        <h2>We Make Every Meal Special</h2>
-        <p>
-          At Taste Haven, we believe good food brings people together.
-          Our goal is to serve delicious meals in a welcoming atmosphere.
-        </p>
-        <p>
-          Whether you are enjoying a meal with family or meeting friends,
-          we want every visit to be memorable.
-        </p>
-        <a href="#contact" class="main-button">Contact Us</a>
-      </div>
 
-    </div>
-  </section>
+        <!-- ==============================
+             ABOUT US SECTION
+        =============================== -->
 
-  <!-- FOOD GALLERY SECTION -->
-  <section class="gallery-section section-padding" id="gallery">
-    <div class="container">
+        <section class="about-section section-padding" id="about">
 
-      <div class="section-heading">
-        <p class="eyebrow">A FEAST FOR YOUR EYES</p>
-        <h2>Our Food Gallery</h2>
-        <p>Discover some delicious meals from our kitchen.</p>
-      </div>
+            <div class="container about-grid">
 
-      <div class="gallery-grid">
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
-            alt="Delicious chicken meal">
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&auto=format&fit=crop&q=85"
+                        alt="Beautiful restaurant dining experience"
+                        loading="lazy">
+
+                    <div class="about-image-caption">
+
+                        <i class="fa-solid fa-heart"></i>
+
+                        <span>
+                            Good food brings
+                            people together.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="about-content">
+
+                    <span class="section-eyebrow">
+                        OUR STORY
+                    </span>
+
+
+                    <h2>
+                        A Passion For
+                        Great Food And
+                        Beautiful Moments.
+                    </h2>
+
+
+                    <p>
+                        At Taste Haven, we believe food is more
+                        than just something we eat. It is a way
+                        to connect, celebrate and create memories.
+                    </p>
+
+
+                    <p>
+                        Inspired by the richness of Nigerian
+                        cuisine, we are passionate about serving
+                        delicious meals prepared with care,
+                        quality ingredients and attention to detail.
+                    </p>
+
+
+
+                    <div class="about-highlights">
+
+                        <div>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Freshly prepared meals
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Quality ingredients
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-check-circle"></i>
+                            Rich Nigerian flavours
+                        </div>
+
+                    </div>
+
+
+                    <a href="#menu" class="primary-button">
+                        Discover Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ==============================
+             FOOD GALLERY
+        =============================== -->
+
+        <section class="gallery-section section-padding" id="gallery">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        FROM OUR KITCHEN
+                    </span>
+
+                    <h2>
+                        A Feast For Your Eyes
+                    </h2>
+
+                    <p>
+                        Discover delicious food and memorable
+                        dining experiences.
+                    </p>
+
+                </div>
+
+
+
+                <div class="gallery-grid">
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&auto=format&fit=crop&q=85"
+                            alt="Rice dish served with vegetables"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1532634896-26909d0d4b43?w=800&auto=format&fit=crop&q=85"
+                            alt="Grilled meat dish"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=85"
+                            alt="Assorted small chops"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&auto=format&fit=crop&q=85"
+                            alt="Fruit parfait dessert"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&auto=format&fit=crop&q=85"
+                            alt="Fresh fish meal"
+                            loading="lazy">
+
+                    </div>
+
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop&q=85"
+                            alt="Refreshing drinks"
+                            loading="lazy">
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ==============================
+             CUSTOMER REVIEWS
+        =============================== -->
+
+        <section class="reviews-section section-padding" id="reviews">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        CUSTOMER EXPERIENCES
+                    </span>
+
+                    <h2>
+                        What People Say About Us
+                    </h2>
+
+                    <p>
+                        Great food deserves great appreciation.
+                    </p>
+
+                </div>
+
+
+
+                <div class="reviews-grid">
+
+
+                    <article class="review-card">
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+
+                        <p>
+                            "The food was absolutely delicious.
+                            Everything tasted fresh and was
+                            beautifully prepared."
+                        </p>
+
+
+                        <div class="review-author">
+
+                            <div class="review-avatar">
+                                S
+                            </div>
+
+                            <div>
+                                <h3>Sarah J.</h3>
+                                <span>Sample Customer</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <article class="review-card">
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+
+                        <p>
+                            "The ordering process was so easy.
+                            I selected my meals and placed my
+                            order directly on WhatsApp."
+                        </p>
+
+
+                        <div class="review-author">
+
+                            <div class="review-avatar">
+                                M
+                            </div>
+
+                            <div>
+                                <h3>Michael A.</h3>
+                                <span>Sample Customer</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+
+                    <article class="review-card">
+
+                        <div class="review-stars">
+                            ★★★★★
+                        </div>
+
+
+                        <p>
+                            "The jollof rice was amazing!
+                            I would definitely recommend
+                            Taste Haven."
+                        </p>
+
+
+                        <div class="review-author">
+
+                            <div class="review-avatar">
+                                E
+                            </div>
+
+                            <div>
+                                <h3>Emily O.</h3>
+                                <span>Sample Customer</span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+                <p class="review-disclaimer">
+                    Note: These are sample testimonials for demonstration.
+                    Replace them with genuine customer reviews before launch.
+                </p>
+
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ==============================
+             FAQ SECTION
+        =============================== -->
+
+        <section class="faq-section section-padding" id="faq">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        WE ARE HERE TO HELP
+                    </span>
+
+                    <h2>
+                        Frequently Asked Questions
+                    </h2>
+
+                    <p>
+                        Everything you need to know about ordering.
+                    </p>
+
+                </div>
+
+
+
+                <div class="faq-container">
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How do I place an order?
+                        </summary>
+
+                        <p>
+                            Browse our menu, select your favourite
+                            meals, add them to your cart and proceed
+                            to checkout through WhatsApp.
+                        </p>
+
+                    </details>
+
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I order multiple meals?
+                        </summary>
+
+                        <p>
+                            Yes. You can add different meals to your
+                            cart and adjust the quantity of each item
+                            before checking out.
+                        </p>
+
+                    </details>
+
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Do you offer delivery?
+                        </summary>
+
+                        <p>
+                            Delivery availability and charges can be
+                            confirmed with our team when you place
+                            your order.
+                        </p>
+
+                    </details>
+
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I collect my order myself?
+                        </summary>
+
+                        <p>
+                            Yes. Select the pickup option during
+                            checkout and confirm collection details
+                            with our team.
+                        </p>
+
+                    </details>
+
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How do I make payment?
+                        </summary>
+
+                        <p>
+                            Payment arrangements will be confirmed
+                            directly with the restaurant through
+                            WhatsApp.
+                        </p>
+
+                    </details>
+
+
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I make a special food request?
+                        </summary>
+
+                        <p>
+                            Yes. Include your special instructions
+                            during checkout or discuss your request
+                            with us on WhatsApp.
+                        </p>
+
+                    </details>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ==============================
+             CONTACT / CALL TO ACTION
+        =============================== -->
+
+        <section class="contact-section" id="contact">
+
+            <div class="container contact-container">
+
+
+                <span class="section-eyebrow">
+                    WE WOULD LOVE TO HEAR FROM YOU
+                </span>
+
+
+                <h2>
+                    Your Next Favourite
+                    Meal Is Just A Click Away.
+                </h2>
+
+
+                <p>
+                    Have a question, need assistance or want to
+                    make a special order? We are just a message away.
+                </p>
+
+
+                <div class="contact-buttons">
+
+                    <a href="#menu" class="primary-button">
+                        Order Your Meal
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+
+                    <a href="#"
+                       id="contactWhatsApp"
+                       class="contact-whatsapp-button">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        Chat With Us
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo footer-logo">
+
+                    <span class="logo-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+
+                    <span class="logo-text">
+                        Taste<span>Haven</span>
+                        <small>GOOD FOOD, GREAT MOMENTS</small>
+                    </span>
+
+                </a>
+
+
+                <p>
+                    Bringing people together through delicious
+                    Nigerian flavours and unforgettable meals.
+                </p>
+
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+
+                <a href="#menu">Our Menu</a>
+
+                <a href="#about">About Us</a>
+
+                <a href="#specials">Specials</a>
+
+                <a href="#reviews">Reviews</a>
+
+            </div>
+
+
+
+
+            <div class="footer-links">
+
+                <h3>Customer Support</h3>
+
+                <a href="#faq">FAQs</a>
+
+                <a href="#contact">Contact Us</a>
+
+                <a href="#menu">Place An Order</a>
+
+            </div>
+
+
+
+
+            <div class="footer-contact">
+
+                <h3>Get In Touch</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Restaurant address to be added
+                </p>
+
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    Phone number to be added
+                </p>
+
+
+                <p>
+                    <i class="fa-solid fa-clock"></i>
+                    Opening hours to be added
+                </p>
+
+            </div>
+
+
         </div>
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
-            alt="Fresh beef burger">
+
+
+        <div class="footer-bottom">
+
+            <div class="container footer-bottom-content">
+
+                <p>
+                    &copy; <span id="year"></span>
+                    Taste Haven Restaurant.
+                    All rights reserved.
+                </p>
+
+
+                <a href="#home">
+                    Back to top
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
-            alt="Italian pasta">
+    </footer>
+
+
+
+
+    <!-- ==============================
+         SHOPPING CART DRAWER
+    =============================== -->
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+
+        <div class="cart-header">
+
+            <div>
+                <span class="section-eyebrow">
+                    YOUR SELECTION
+                </span>
+
+                <h2>Your Cart</h2>
+            </div>
+
+
+            <button id="closeCartButton"
+                    class="close-cart-button"
+                    aria-label="Close shopping cart">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
         </div>
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
-            alt="Fresh garden salad">
+
+
+        <div class="cart-items" id="cartItems">
+
+            <div class="empty-cart">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <h3>Your cart is empty</h3>
+
+                <p>
+                    Looks like you haven't added anything yet.
+                    Explore our menu and find something delicious.
+                </p>
+
+                <button id="continueShoppingButton">
+                    Explore Menu
+                </button>
+
+            </div>
+
         </div>
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700"
-            alt="Vanilla ice cream">
+
+
+        <div class="cart-footer">
+
+            <div class="cart-subtotal">
+
+                <span>Subtotal</span>
+
+                <strong id="cartSubtotal">₦0</strong>
+
+            </div>
+
+
+            <p class="cart-delivery-note">
+                Delivery charges, if applicable, will be confirmed
+                by the restaurant.
+            </p>
+
+
+            <button id="proceedCheckoutButton"
+                    class="primary-button cart-checkout-button">
+
+                Proceed To Checkout
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+            <button id="clearCartButton" class="clear-cart-button">
+                Clear Cart
+            </button>
+
         </div>
 
-        <div class="gallery-item">
-          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
-            alt="Healthy rice bowl">
+    </aside>
+
+
+
+
+    <!-- ==============================
+         CHECKOUT MODAL
+    =============================== -->
+
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-modal">
+
+
+            <div class="checkout-header">
+
+                <div>
+                    <span class="section-eyebrow">
+                        ALMOST THERE
+                    </span>
+
+                    <h2>Complete Your Order</h2>
+
+                    <p>
+                        Provide your details to send your order.
+                    </p>
+                </div>
+
+
+                <button id="closeCheckoutButton"
+                        class="close-checkout-button"
+                        aria-label="Close checkout">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <form id="checkoutForm">
+
+
+                <!-- CUSTOMER NAME -->
+
+                <div class="form-group">
+
+                    <label for="customerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="form-group">
+
+                    <label for="customerPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        name="customerPhone"
+                        placeholder="e.g. 08012345678"
+                        autocomplete="tel"
+                        required>
+
+                </div>
+
+
+
+
+                <!-- ORDER TYPE -->
+
+                <div class="form-group">
+
+                    <label for="orderType">
+                        How would you like to receive your order?
+                    </label>
+
+                    <select id="orderType"
+                            name="orderType"
+                            required>
+
+                        <option value="">
+                            Select an option
+                        </option>
+
+                        <option value="Delivery">
+                            Home Delivery
+                        </option>
+
+                        <option value="Pickup">
+                            Self Pickup
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+
+                <!-- DELIVERY ADDRESS -->
+
+                <div class="form-group" id="addressGroup">
+
+                    <label for="customerAddress">
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        id="customerAddress"
+                        name="customerAddress"
+                        placeholder="Enter your complete delivery address"
+                        rows="3"></textarea>
+
+                </div>
+
+
+
+
+                <!-- CUSTOMER LOCATION -->
+
+                <div class="form-group">
+
+                    <label for="customerArea">
+                        Area / Neighbourhood
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerArea"
+                        name="customerArea"
+                        placeholder="e.g. Ikeja, Lekki, Surulere">
+
+                </div>
+
+
+
+
+                <!-- SPECIAL INSTRUCTIONS -->
+
+                <div class="form-group">
+
+                    <label for="customerNote">
+                        Special Instructions (Optional)
+                    </label>
+
+                    <textarea
+                        id="customerNote"
+                        name="customerNote"
+                        placeholder="Any food preferences or additional instructions?"
+                        rows="3"></textarea>
+
+                </div>
+
+
+
+
+                <!-- ORDER SUMMARY -->
+
+                <div class="checkout-summary">
+
+                    <h3>Order Summary</h3>
+
+                    <div id="checkoutItems"></div>
+
+
+                    <div class="checkout-total">
+
+                        <span>Total Amount</span>
+
+                        <strong id="checkoutTotal">
+                            ₦0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- SUBMIT -->
+
+                <button type="submit"
+                        id="checkoutButton"
+                        class="whatsapp-checkout-button">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Send Order Via WhatsApp
+
+                </button>
+
+
+                <p class="checkout-security-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your order details will be sent directly
+                    to our WhatsApp.
+                </p>
+
+
+            </form>
+
+
         </div>
 
-      </div>
     </div>
-  </section>
 
-  <!-- CUSTOMER REVIEWS SECTION -->
-  <section class="reviews-section section-padding" id="reviews">
-    <div class="container">
 
-      <div class="section-heading">
-        <p class="eyebrow">CUSTOMER FEEDBACK</p>
-        <h2>What Our Customers Say</h2>
-        <p>Good food makes people happy. Here are some sample reviews.</p>
-      </div>
 
-      <div class="reviews-container">
 
-        <article class="review-card">
-          <div class="review-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <p>
-            "The food was delicious, fresh and well prepared.
-            I really enjoyed it!"
-          </p>
-          <h3>Sarah Johnson</h3>
-          <span>Sample Customer</span>
-        </article>
+    <!-- ==============================
+         FLOATING WHATSAPP BUTTON
+    =============================== -->
 
-        <article class="review-card">
-          <div class="review-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <p>
-            "Amazing service and tasty meals.
-            I would definitely order again."
-          </p>
-          <h3>Michael Brown</h3>
-          <span>Sample Customer</span>
-        </article>
+    <a href="#"
+       id="floatingWhatsApp"
+       class="floating-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
 
-        <article class="review-card">
-          <div class="review-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <p>
-            "The burger was fantastic, and the ordering process
-            was very easy."
-          </p>
-          <h3>Emily Davis</h3>
-          <span>Sample Customer</span>
-        </article>
+        <i class="fa-brands fa-whatsapp"></i>
 
-      </div>
-    </div>
-  </section>
+        <span>Chat With Us</span>
 
-  <!-- FREQUENTLY ASKED QUESTIONS -->
-  <section class="faq-section section-padding" id="faq">
-    <div class="container">
+    </a>
 
-      <div class="section-heading">
-        <p class="eyebrow">NEED HELP?</p>
-        <h2>Frequently Asked Questions</h2>
-        <p>Here are answers to some common questions.</p>
-      </div>
 
-      <div class="faq-container">
 
-        <details class="faq-item">
-          <summary>How can I place an order?</summary>
-          <p>
-            Choose your favourite meals, add them to your cart
-            and check out through WhatsApp.
-          </p>
-        </details>
 
-        <details class="faq-item">
-          <summary>Do you offer home delivery?</summary>
-          <p>
-            Customers can provide their delivery address when
-            placing an order. Delivery availability should be
-            confirmed with the restaurant.
-          </p>
-        </details>
+    <!-- ==============================
+         MOBILE BOTTOM CART BAR
+    =============================== -->
 
-        <details class="faq-item">
-          <summary>Can I order more than one meal?</summary>
-          <p>
-            Yes. You can add different meals and quantities
-            to your shopping cart.
-          </p>
-        </details>
+    <button class="mobile-cart-bar" id="mobileCartButton">
 
-        <details class="faq-item">
-          <summary>How can I contact Taste Haven?</summary>
-          <p>
-            You can contact us through the WhatsApp button
-            on this website.
-          </p>
-        </details>
+        <span class="mobile-cart-icon">
 
-      </div>
-    </div>
-  </section>
+            <i class="fa-solid fa-bag-shopping"></i>
 
-  <!-- CONTACT SECTION -->
-  <section class="contact-section section-padding" id="contact">
-    <div class="container contact-content">
-      <p class="eyebrow">GET IN TOUCH</p>
-      <h2>We'd Love to Hear From You</h2>
-      <p>Have a question or want to place an order?</p>
+            <span id="mobileCartBadge">0</span>
 
-      <a href="#" id="contactWhatsApp" class="main-button">
-        Chat With Us on WhatsApp
-      </a>
-    </div>
-  </section>
+        </span>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <h2>Taste<span>Haven</span></h2>
-      <p>Good Food. Great Moments.</p>
-      <p class="copyright">
-        &copy; <span id="year"></span> Taste Haven Restaurant.
-        All rights reserved.
-      </p>
-    </div>
-  </footer>
 
-  <!-- FLOATING WHATSAPP BUTTON -->
-  <a
-    href="https://wa.me/2347042302823"
-    class="floating-whatsapp"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with Taste Haven on WhatsApp"
-  >
-    <span>Chat with us</span>
-    <strong>WhatsApp</strong>
-  </a>
+        <span class="mobile-cart-text">
+            View Your Cart
+        </span>
 
-  <!-- BACK TO TOP BUTTON -->
-  <a href="#home" class="back-to-top" aria-label="Back to top">
-    ↑
-  </a>
+
+        <strong id="mobileCartTotal">
+            ₦0
+        </strong>
+
+    </button>
+
+
 
 </body>
+
 </html>
