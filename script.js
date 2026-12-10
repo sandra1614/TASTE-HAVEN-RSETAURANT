@@ -44,7 +44,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const checkoutTotal = document.getElementById("checkoutTotal");
     const checkoutButton = document.getElementById("checkoutButton");
 
-    const foodSearch = document.getElementById("foodSearch");
+    // Supports either search-field ID.
+    const foodSearch =
+        document.getElementById("foodSearch") ||
+        document.getElementById("menuSearch");
+
     const menuFilters = document.getElementById("menuFilters");
     const menuGrid = document.getElementById("menuGrid");
     const menuEmptyState = document.getElementById("menuEmptyState");
@@ -443,6 +447,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (existingItem) {
 
+            // Keep the latest menu price.
+            existingItem.price = food.price;
             existingItem.quantity++;
 
         } else {
@@ -467,6 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    // Supports both button classes.
     document.addEventListener("click", event => {
 
         const button = event.target.closest(
@@ -477,6 +484,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const food = getFoodDetails(button);
 
+        event.preventDefault();
+
         if (!food) {
 
             showNotification(
@@ -486,8 +495,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
 
         }
-
-        event.preventDefault();
 
         addToCart(food);
 
@@ -1190,7 +1197,6 @@ Thank you!`;
         const whatsappURL =
             `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-        // Open WhatsApp without clearing the cart.
         window.open(
             whatsappURL,
             "_blank",
