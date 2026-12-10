@@ -1,52 +1,43 @@
 
 /* =====================================================
-   TASTE HAVEN - PREMIUM NIGERIAN RESTAURANT
-   COMPLETE MAIN STYLESHEET
-===================================================== */
-
-
-/* =====================================================
-   1. ROOT VARIABLES
+   TASTE HAVEN — BURGUNDY LUXURY DESIGN
+   Complete Responsive Stylesheet
 ===================================================== */
 
 :root {
-    --primary: #123c2c;
-    --primary-dark: #0b2c20;
-    --primary-light: #1d5940;
+    --primary: #641C2B;
+    --primary-dark: #3D111C;
+    --primary-light: #812C40;
 
-    --accent: #c99b50;
-    --accent-light: #e6c88e;
+    --accent: #D4B477;
+    --accent-light: #EAD7AD;
 
-    --cream: #faf8f2;
-    --cream-dark: #f1eee4;
+    --cream: #FFF8ED;
+    --cream-dark: #F3EBDD;
 
-    --white: #ffffff;
+    --white: #FFFFFF;
+    --text-dark: #24191A;
+    --text-muted: #827777;
+    --border: #EAE1D8;
 
-    --text-dark: #202820;
-    --text-muted: #777d76;
-    --border: #e8e7df;
-
-    --success: #16854a;
-    --danger: #d83c3c;
+    --success: #16854A;
+    --danger: #D83C3C;
 
     --font-main: 'DM Sans', sans-serif;
     --font-heading: 'Playfair Display', serif;
 
     --container: 1200px;
 
-    --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 10px 35px rgba(0, 0, 0, 0.09);
-    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.14);
+    --shadow-sm: 0 4px 15px rgba(36,25,26,.05);
+    --shadow-md: 0 10px 35px rgba(36,25,26,.10);
+    --shadow-lg: 0 20px 60px rgba(36,25,26,.18);
 
     --radius-sm: 8px;
     --radius-md: 15px;
     --radius-lg: 22px;
 }
 
-
-/* =====================================================
-   2. RESET AND GLOBAL STYLES
-===================================================== */
+/* RESET */
 
 * {
     margin: 0;
@@ -78,14 +69,11 @@ img {
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
-button,
-input,
-textarea,
-select {
+button, input, textarea, select {
     font: inherit;
 }
 
@@ -115,10 +103,7 @@ select:focus-visible {
     display: none !important;
 }
 
-
-/* =====================================================
-   3. ANNOUNCEMENT BAR
-===================================================== */
+/* ANNOUNCEMENT BAR */
 
 .announcement-bar {
     background: var(--primary-dark);
@@ -134,34 +119,28 @@ select:focus-visible {
     gap: 15px;
 }
 
-.announcement-content p {
+.announcement-content p,
+.announcement-content a {
     display: flex;
     align-items: center;
     gap: 9px;
 }
 
-.announcement-content p i {
+.announcement-content p i,
+.announcement-content a {
     color: var(--accent-light);
 }
 
 .announcement-content a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent-light);
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .announcement-content a:hover {
     color: var(--white);
-    gap: 13px;
 }
 
-
-/* =====================================================
-   4. HEADER AND NAVIGATION
-===================================================== */
+/* HEADER */
 
 .header {
     width: 100%;
@@ -169,8 +148,8 @@ select:focus-visible {
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.3s ease;
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow .3s;
 }
 
 .header.scrolled {
@@ -184,9 +163,6 @@ select:focus-visible {
     justify-content: space-between;
     gap: 25px;
 }
-
-
-/* LOGO */
 
 .logo {
     display: inline-flex;
@@ -218,7 +194,6 @@ select:focus-visible {
 
 .logo-text > span {
     color: var(--accent);
-    display: inline;
 }
 
 .logo-text small {
@@ -230,9 +205,6 @@ select:focus-visible {
     margin-top: 5px;
 }
 
-
-/* NAV LINKS */
-
 .nav-links {
     display: flex;
     align-items: center;
@@ -243,8 +215,8 @@ select:focus-visible {
 .nav-link {
     font-size: 13px;
     font-weight: 600;
-    color: #424942;
-    transition: color 0.3s ease;
+    color: #514448;
+    transition: color .3s;
     position: relative;
 }
 
@@ -256,7 +228,7 @@ select:focus-visible {
     bottom: -7px;
     left: 0;
     background: var(--accent);
-    transition: width 0.3s ease;
+    transition: width .3s;
 }
 
 .nav-link:hover,
@@ -268,9 +240,6 @@ select:focus-visible {
 .nav-link.active::after {
     width: 100%;
 }
-
-
-/* NAV ACTIONS */
 
 .nav-actions {
     display: flex;
@@ -287,7 +256,7 @@ select:focus-visible {
     color: var(--primary);
     font-size: 17px;
     position: relative;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .cart-icon-button:hover {
@@ -321,7 +290,7 @@ select:focus-visible {
     border-radius: 7px;
     font-size: 12px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .nav-order-button:hover {
@@ -337,10 +306,7 @@ select:focus-visible {
     color: var(--primary);
 }
 
-
-/* =====================================================
-   5. HERO SECTION
-===================================================== */
+/* HERO */
 
 .hero-section {
     min-height: 650px;
@@ -350,11 +316,11 @@ select:focus-visible {
     background-image:
         linear-gradient(
             90deg,
-            rgba(8, 31, 22, 0.94) 0%,
-            rgba(8, 31, 22, 0.82) 42%,
-            rgba(8, 31, 22, 0.25) 100%
+            rgba(35,8,17,.95) 0%,
+            rgba(48,12,24,.82) 43%,
+            rgba(48,12,24,.25) 100%
         ),
-        url("https://images.unsplash.com/photo-1512058564366-18510be2db19?w=2000&auto=format&fit=crop&q=90");
+        url("https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883");
     background-size: cover;
     background-position: center;
     color: var(--white);
@@ -366,7 +332,7 @@ select:focus-visible {
     inset: 0;
     background: linear-gradient(
         0deg,
-        rgba(5, 25, 17, 0.3),
+        rgba(35,8,17,.35),
         transparent 50%
     );
 }
@@ -392,10 +358,6 @@ select:focus-visible {
     margin-bottom: 25px;
 }
 
-.hero-label i {
-    font-size: 14px;
-}
-
 .hero-content h1 {
     font-family: var(--font-heading);
     font-size: clamp(45px, 6vw, 76px);
@@ -413,7 +375,7 @@ select:focus-visible {
 
 .hero-content > p {
     max-width: 530px;
-    color: rgba(255, 255, 255, 0.83);
+    color: rgba(255,255,255,.83);
     font-size: 15px;
     line-height: 1.9;
     margin-bottom: 32px;
@@ -438,7 +400,7 @@ select:focus-visible {
     border-radius: 7px;
     font-size: 12px;
     font-weight: 800;
-    transition: 0.3s ease;
+    transition: .3s;
 }
 
 .primary-button {
@@ -449,14 +411,12 @@ select:focus-visible {
 
 .primary-button:hover {
     background: var(--accent-light);
-    border-color: var(--accent-light);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(201, 155, 80, 0.2);
 }
 
 .secondary-button {
     color: var(--white);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255,255,255,.55);
 }
 
 .secondary-button:hover {
@@ -477,12 +437,11 @@ select:focus-visible {
     align-items: center;
     gap: 9px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255,255,255,.85);
 }
 
 .hero-trust-item i {
     color: var(--accent-light);
-    font-size: 15px;
 }
 
 .hero-scroll {
@@ -494,15 +453,11 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255,255,255,.75);
     font-size: 10px;
-    letter-spacing: 1px;
 }
 
-
-/* =====================================================
-   6. BENEFITS SECTION
-===================================================== */
+/* BENEFITS */
 
 .benefits-section {
     background: var(--cream);
@@ -511,7 +466,7 @@ select:focus-visible {
 
 .benefits-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     gap: 25px;
 }
 
@@ -545,10 +500,7 @@ select:focus-visible {
     font-size: 10px;
 }
 
-
-/* =====================================================
-   7. SECTION HEADINGS
-===================================================== */
+/* SECTION HEADINGS */
 
 .section-heading {
     text-align: center;
@@ -558,7 +510,7 @@ select:focus-visible {
 
 .section-eyebrow {
     display: inline-block;
-    color: var(--accent);
+    color: #A77C3D;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -569,7 +521,7 @@ select:focus-visible {
 .about-content h2,
 .contact-container h2 {
     font-family: var(--font-heading);
-    font-size: clamp(30px, 4vw, 43px);
+    font-size: clamp(30px,4vw,43px);
     color: var(--primary);
     line-height: 1.25;
     margin-bottom: 14px;
@@ -581,10 +533,7 @@ select:focus-visible {
     line-height: 1.8;
 }
 
-
-/* =====================================================
-   8. FOOD CATEGORIES
-===================================================== */
+/* CATEGORIES */
 
 .categories-section {
     background: var(--white);
@@ -592,7 +541,7 @@ select:focus-visible {
 
 .categories-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 20px;
 }
 
@@ -607,7 +556,7 @@ select:focus-visible {
 
 .category-card img {
     height: 100%;
-    transition: transform 0.6s ease;
+    transition: transform .6s;
 }
 
 .category-card::after {
@@ -616,8 +565,8 @@ select:focus-visible {
     inset: 0;
     background: linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.85),
-        rgba(0, 0, 0, 0.02) 75%
+        rgba(35,8,17,.88),
+        rgba(35,8,17,.02) 75%
     );
     z-index: 1;
 }
@@ -649,10 +598,7 @@ select:focus-visible {
     gap: 9px;
 }
 
-
-/* =====================================================
-   9. MENU SECTION
-===================================================== */
+/* MENU */
 
 .menu-section {
     background: var(--cream);
@@ -665,7 +611,7 @@ select:focus-visible {
 }
 
 .menu-search {
-    width: min(550px, 100%);
+    width: min(550px,100%);
     height: 53px;
     background: var(--white);
     border: 1px solid var(--border);
@@ -674,7 +620,7 @@ select:focus-visible {
     align-items: center;
     gap: 13px;
     padding: 0 18px;
-    transition: border-color 0.3s;
+    transition: border-color .3s;
 }
 
 .menu-search:focus-within {
@@ -696,13 +642,6 @@ select:focus-visible {
     font-size: 12px;
 }
 
-.menu-search input::placeholder {
-    color: #a2a59e;
-}
-
-
-/* MENU FILTERS */
-
 .menu-filters {
     display: flex;
     justify-content: center;
@@ -719,7 +658,7 @@ select:focus-visible {
     color: #60665e;
     font-size: 11px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .filter-btn:hover,
@@ -729,29 +668,27 @@ select:focus-visible {
     border-color: var(--primary);
 }
 
-
-/* MENU GRID */
-
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 25px;
     align-items: stretch;
 }
 
+/* New menu-card class and legacy food-card support */
 
-/* FOOD CARD */
-
+.menu-card,
 .food-card {
     background: var(--white);
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.035);
+    border: 1px solid rgba(0,0,0,.035);
     box-shadow: var(--shadow-sm);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform .3s, box-shadow .3s;
     min-width: 0;
 }
 
+.menu-card:hover,
 .food-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-md);
@@ -767,9 +704,10 @@ select:focus-visible {
 .food-image img {
     width: 100%;
     height: 100%;
-    transition: transform 0.5s ease;
+    transition: transform .5s;
 }
 
+.menu-card:hover .food-image img,
 .food-card:hover .food-image img {
     transform: scale(1.06);
 }
@@ -794,7 +732,7 @@ select:focus-visible {
 }
 
 .food-category {
-    color: var(--accent);
+    color: #A77C3D;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -833,7 +771,8 @@ select:focus-visible {
     color: var(--primary);
 }
 
-.add-to-cart-btn {
+.add-to-cart-btn,
+.price-request-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -845,20 +784,18 @@ select:focus-visible {
     padding: 11px 13px;
     font-size: 10px;
     font-weight: 700;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.add-to-cart-btn:hover {
+.add-to-cart-btn:hover,
+.price-request-button:hover {
     background: var(--accent);
     color: var(--primary-dark);
 }
 
 .add-to-cart-btn:active {
-    transform: scale(0.96);
+    transform: scale(.96);
 }
-
-
-/* EMPTY MENU */
 
 .menu-empty-state {
     text-align: center;
@@ -900,18 +837,10 @@ select:focus-visible {
     font-weight: 800;
 }
 
-.menu-footer a i {
-    color: var(--accent);
-    margin-left: 6px;
-}
-
-
-/* =====================================================
-   10. SPECIAL OFFER SECTION
-===================================================== */
+/* SPECIAL OFFER */
 
 .special-section {
-    background: var(--primary);
+    background: var(--primary-dark);
     color: var(--white);
     overflow: hidden;
 }
@@ -942,7 +871,7 @@ select:focus-visible {
 
 .special-content h2 {
     font-family: var(--font-heading);
-    font-size: clamp(35px, 4.5vw, 54px);
+    font-size: clamp(35px,4.5vw,54px);
     line-height: 1.2;
     margin-bottom: 20px;
 }
@@ -954,7 +883,7 @@ select:focus-visible {
 
 .special-content p {
     max-width: 450px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255,255,255,.75);
     font-size: 13px;
     line-height: 1.9;
     margin-bottom: 28px;
@@ -969,17 +898,14 @@ select:focus-visible {
 
 .special-image img {
     height: 100%;
-    transition: transform 0.6s;
+    transition: transform .6s;
 }
 
 .special-image:hover img {
     transform: scale(1.06);
 }
 
-
-/* =====================================================
-   11. ABOUT SECTION
-===================================================== */
+/* ABOUT */
 
 .about-section {
     background: var(--white);
@@ -1060,10 +986,7 @@ select:focus-visible {
     color: var(--accent);
 }
 
-
-/* =====================================================
-   12. GALLERY SECTION
-===================================================== */
+/* GALLERY */
 
 .gallery-section {
     background: var(--cream);
@@ -1071,7 +994,7 @@ select:focus-visible {
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     grid-auto-rows: 240px;
     gap: 17px;
 }
@@ -1084,7 +1007,7 @@ select:focus-visible {
 
 .gallery-item img {
     height: 100%;
-    transition: transform 0.6s ease;
+    transition: transform .6s;
 }
 
 .gallery-item:hover img {
@@ -1095,14 +1018,7 @@ select:focus-visible {
     grid-row: span 2;
 }
 
-.gallery-item:first-child img {
-    object-position: center;
-}
-
-
-/* =====================================================
-   13. CUSTOMER REVIEWS
-===================================================== */
+/* REVIEWS */
 
 .reviews-section {
     background: var(--white);
@@ -1110,7 +1026,7 @@ select:focus-visible {
 
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 22px;
 }
 
@@ -1119,7 +1035,7 @@ select:focus-visible {
     border: 1px solid var(--border);
     padding: 30px;
     border-radius: var(--radius-md);
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .review-card:hover {
@@ -1135,7 +1051,7 @@ select:focus-visible {
 }
 
 .review-card > p {
-    color: #646b64;
+    color: #646060;
     font-size: 12px;
     line-height: 1.9;
     margin-bottom: 25px;
@@ -1177,10 +1093,7 @@ select:focus-visible {
     margin-top: 25px;
 }
 
-
-/* =====================================================
-   14. FAQ SECTION
-===================================================== */
+/* FAQ */
 
 .faq-section {
     background: var(--cream);
@@ -1220,7 +1133,6 @@ select:focus-visible {
     content: "+";
     font-size: 23px;
     color: var(--accent);
-    transition: transform 0.3s;
 }
 
 .faq-item[open] summary::after {
@@ -1234,20 +1146,17 @@ select:focus-visible {
     padding: 0 0 20px;
 }
 
-
-/* =====================================================
-   15. CONTACT SECTION
-===================================================== */
+/* CONTACT */
 
 .contact-section {
     padding: 100px 0;
     text-align: center;
     background:
         linear-gradient(
-            rgba(10, 44, 31, 0.94),
-            rgba(10, 44, 31, 0.94)
+            rgba(48,12,24,.94),
+            rgba(48,12,24,.94)
         ),
-        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&auto=format&fit=crop&q=85");
+        url("https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902");
     background-size: cover;
     background-position: center;
     color: var(--white);
@@ -1263,14 +1172,14 @@ select:focus-visible {
 
 .contact-container h2 {
     color: var(--white);
-    font-size: clamp(35px, 5vw, 53px);
+    font-size: clamp(35px,5vw,53px);
     margin-bottom: 18px;
 }
 
 .contact-container > p {
     max-width: 550px;
     margin: 0 auto 30px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255,255,255,.75);
     font-size: 13px;
     line-height: 1.9;
 }
@@ -1293,13 +1202,10 @@ select:focus-visible {
     transform: translateY(-3px);
 }
 
-
-/* =====================================================
-   16. FOOTER
-===================================================== */
+/* FOOTER */
 
 .footer {
-    background: #09271c;
+    background: #260D15;
     color: var(--white);
 }
 
@@ -1316,13 +1222,13 @@ select:focus-visible {
 }
 
 .footer-logo .logo-text small {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255,255,255,.55);
 }
 
 .footer-brand > p {
     max-width: 270px;
     margin-top: 20px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255,255,255,.6);
     font-size: 12px;
     line-height: 1.9;
 }
@@ -1344,8 +1250,8 @@ select:focus-visible {
 
 .footer-links a {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.65);
-    transition: 0.3s;
+    color: rgba(255,255,255,.65);
+    transition: .3s;
 }
 
 .footer-links a:hover {
@@ -1357,7 +1263,7 @@ select:focus-visible {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(255,255,255,.65);
     font-size: 11px;
     line-height: 1.7;
 }
@@ -1378,10 +1284,10 @@ select:focus-visible {
     height: 36px;
     display: grid;
     place-items: center;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255,255,255,.1);
     color: var(--white);
     border-radius: 50%;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .social-links a:hover {
@@ -1391,7 +1297,7 @@ select:focus-visible {
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255,255,255,.1);
     padding: 19px 0;
 }
 
@@ -1404,7 +1310,7 @@ select:focus-visible {
 
 .footer-bottom p,
 .footer-bottom a {
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255,255,255,.55);
     font-size: 10px;
 }
 
@@ -1418,19 +1324,16 @@ select:focus-visible {
     color: var(--accent-light);
 }
 
-
-/* =====================================================
-   17. SHOPPING CART OVERLAY
-===================================================== */
+/* CART OVERLAY */
 
 .cart-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0,0,0,.55);
     z-index: 2000;
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .cart-overlay.active {
@@ -1438,23 +1341,20 @@ select:focus-visible {
     visibility: visible;
 }
 
-
-/* =====================================================
-   18. SHOPPING CART DRAWER
-===================================================== */
+/* CART DRAWER */
 
 .cart-drawer {
     position: fixed;
     top: 0;
     right: -500px;
-    width: min(450px, 100%);
+    width: min(450px,100%);
     height: 100dvh;
     background: var(--white);
     z-index: 2001;
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-lg);
-    transition: right 0.4s ease;
+    transition: right .4s;
 }
 
 .cart-drawer.active {
@@ -1485,7 +1385,7 @@ select:focus-visible {
     background: var(--cream);
     color: var(--primary);
     font-size: 16px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .close-cart-button:hover,
@@ -1499,9 +1399,6 @@ select:focus-visible {
     overflow-y: auto;
     padding: 22px;
 }
-
-
-/* EMPTY CART */
 
 .empty-cart {
     text-align: center;
@@ -1537,9 +1434,6 @@ select:focus-visible {
     font-size: 11px;
     font-weight: 700;
 }
-
-
-/* CART FOOTER */
 
 .cart-footer {
     padding: 23px;
@@ -1589,10 +1483,7 @@ select:focus-visible {
     padding: 8px;
 }
 
-
-/* =====================================================
-   19. CART ITEM STYLES
-===================================================== */
+/* CART ITEMS */
 
 .cart-item {
     display: flex;
@@ -1613,7 +1504,7 @@ select:focus-visible {
 }
 
 .cart-item-price {
-    color: var(--accent);
+    color: #A77C3D;
     font-size: 12px;
     font-weight: 800;
 }
@@ -1649,23 +1540,20 @@ select:focus-visible {
     padding: 5px;
 }
 
-
-/* =====================================================
-   20. CHECKOUT OVERLAY AND MODAL
-===================================================== */
+/* CHECKOUT */
 
 .checkout-overlay {
     position: fixed;
     inset: 0;
     z-index: 3000;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0,0,0,.65);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .checkout-overlay.active {
@@ -1674,7 +1562,7 @@ select:focus-visible {
 }
 
 .checkout-modal {
-    width: min(550px, 100%);
+    width: min(550px,100%);
     max-height: 90dvh;
     overflow-y: auto;
     background: var(--white);
@@ -1682,7 +1570,7 @@ select:focus-visible {
     padding: 30px;
     box-shadow: var(--shadow-lg);
     transform: translateY(20px);
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .checkout-overlay.active .checkout-modal {
@@ -1704,9 +1592,6 @@ select:focus-visible {
     color: var(--text-muted);
     font-size: 11px;
 }
-
-
-/* CHECKOUT FORM */
 
 #checkoutForm {
     display: flex;
@@ -1737,7 +1622,7 @@ select:focus-visible {
     outline: none;
     color: var(--text-dark);
     font-size: 12px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .form-group input:focus,
@@ -1751,14 +1636,6 @@ select:focus-visible {
     resize: vertical;
     min-height: 85px;
 }
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #a2a59e;
-}
-
-
-/* CHECKOUT SUMMARY */
 
 .checkout-summary {
     background: var(--cream);
@@ -1778,7 +1655,7 @@ select:focus-visible {
     justify-content: space-between;
     gap: 10px;
     font-size: 11px;
-    color: #60665e;
+    color: #606060;
     padding: 7px 0;
 }
 
@@ -1791,9 +1668,6 @@ select:focus-visible {
 .checkout-total strong {
     font-size: 19px;
 }
-
-
-/* WHATSAPP CHECKOUT BUTTON */
 
 .whatsapp-checkout-button {
     width: 100%;
@@ -1808,7 +1682,7 @@ select:focus-visible {
     color: var(--white);
     font-size: 12px;
     font-weight: 800;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .whatsapp-checkout-button:hover {
@@ -1827,10 +1701,7 @@ select:focus-visible {
     margin-top: -5px;
 }
 
-
-/* =====================================================
-   21. FLOATING WHATSAPP BUTTON
-===================================================== */
+/* FLOATING WHATSAPP */
 
 .floating-whatsapp {
     position: fixed;
@@ -1844,8 +1715,8 @@ select:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    box-shadow: 0 8px 25px rgba(22, 139, 80, 0.3);
-    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(22,139,80,.3);
+    transition: .3s;
 }
 
 .floating-whatsapp i {
@@ -1862,10 +1733,7 @@ select:focus-visible {
     transform: translateY(-4px);
 }
 
-
-/* =====================================================
-   22. MOBILE CART BAR
-===================================================== */
+/* MOBILE CART */
 
 .mobile-cart-bar {
     display: none;
@@ -1918,36 +1786,29 @@ select:focus-visible {
     color: var(--accent-light);
 }
 
-
-/* =====================================================
-   23. ANIMATIONS
-===================================================== */
+/* ANIMATIONS */
 
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+.menu-card,
 .food-card,
 .category-card,
 .review-card {
-    animation: fadeIn 0.5s ease both;
+    animation: fadeIn .5s ease both;
 }
 
-
-/* =====================================================
-   24. TABLET RESPONSIVENESS
-===================================================== */
+/* TABLET */
 
 @media (max-width: 1050px) {
-
     .navbar {
         gap: 15px;
     }
@@ -1970,7 +1831,7 @@ select:focus-visible {
     }
 
     .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
         row-gap: 25px;
     }
 
@@ -1983,13 +1844,9 @@ select:focus-visible {
     }
 }
 
-
-/* =====================================================
-   25. SMALL LAPTOPS
-===================================================== */
+/* SMALL LAPTOPS */
 
 @media (max-width: 850px) {
-
     .section-padding {
         padding: 75px 0;
     }
@@ -2047,7 +1904,7 @@ select:focus-visible {
     }
 
     .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
     .special-container {
@@ -2063,21 +1920,17 @@ select:focus-visible {
     }
 
     .reviews-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
     }
 }
 
-
-/* =====================================================
-   26. MOBILE RESPONSIVENESS
-===================================================== */
+/* MOBILE */
 
 @media (max-width: 600px) {
-
     .container {
         width: calc(100% - 32px);
     }
@@ -2085,9 +1938,6 @@ select:focus-visible {
     .section-padding {
         padding: 65px 0;
     }
-
-
-    /* ANNOUNCEMENT */
 
     .announcement-bar {
         padding: 9px 0;
@@ -2105,9 +1955,6 @@ select:focus-visible {
     .announcement-content a {
         display: none;
     }
-
-
-    /* NAVIGATION */
 
     .navbar {
         min-height: 70px;
@@ -2145,9 +1992,6 @@ select:focus-visible {
         font-size: 21px;
     }
 
-
-    /* HERO */
-
     .hero-section {
         min-height: 650px;
         background-position: 58% center;
@@ -2163,13 +2007,12 @@ select:focus-visible {
     }
 
     .hero-content h1 {
-        font-size: clamp(43px, 12vw, 58px);
+        font-size: clamp(43px,12vw,58px);
         letter-spacing: -1px;
     }
 
     .hero-content > p {
         font-size: 12px;
-        line-height: 1.9;
     }
 
     .hero-buttons {
@@ -2195,15 +2038,12 @@ select:focus-visible {
         white-space: nowrap;
     }
 
-
-    /* BENEFITS */
-
     .benefits-section {
         padding: 28px 0;
     }
 
     .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
         gap: 22px 12px;
     }
 
@@ -2226,9 +2066,6 @@ select:focus-visible {
         font-size: 8px;
     }
 
-
-    /* SECTION HEADINGS */
-
     .section-heading {
         margin-bottom: 35px;
     }
@@ -2246,11 +2083,8 @@ select:focus-visible {
         font-size: 11px;
     }
 
-
-    /* CATEGORIES */
-
     .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
         gap: 12px;
     }
 
@@ -2271,9 +2105,6 @@ select:focus-visible {
     .category-overlay span {
         font-size: 8px;
     }
-
-
-    /* MENU */
 
     .menu-search {
         height: 48px;
@@ -2304,7 +2135,7 @@ select:focus-visible {
     }
 
     .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 12px;
     }
 
@@ -2341,7 +2172,8 @@ select:focus-visible {
         font-size: 12px;
     }
 
-    .add-to-cart-btn {
+    .add-to-cart-btn,
+    .price-request-button {
         padding: 9px 8px;
         font-size: 8px;
     }
@@ -2357,9 +2189,6 @@ select:focus-visible {
     .menu-footer a {
         font-size: 10px;
     }
-
-
-    /* SPECIAL OFFER */
 
     .special-container {
         grid-template-columns: 1fr;
@@ -2384,9 +2213,6 @@ select:focus-visible {
         height: 260px;
         transform: none;
     }
-
-
-    /* ABOUT */
 
     .about-grid {
         grid-template-columns: 1fr;
@@ -2417,11 +2243,8 @@ select:focus-visible {
         font-size: 10px;
     }
 
-
-    /* GALLERY */
-
     .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
         grid-auto-rows: 160px;
         gap: 10px;
     }
@@ -2429,9 +2252,6 @@ select:focus-visible {
     .gallery-item:first-child {
         grid-row: span 2;
     }
-
-
-    /* REVIEWS */
 
     .reviews-grid {
         grid-template-columns: 1fr;
@@ -2446,9 +2266,6 @@ select:focus-visible {
         font-size: 11px;
     }
 
-
-    /* FAQ */
-
     .faq-item {
         padding: 0 15px;
     }
@@ -2461,9 +2278,6 @@ select:focus-visible {
     .faq-item > p {
         font-size: 10px;
     }
-
-
-    /* CONTACT */
 
     .contact-section {
         padding: 70px 0;
@@ -2485,11 +2299,8 @@ select:focus-visible {
         width: 100%;
     }
 
-
-    /* FOOTER */
-
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2,1fr);
         gap: 35px 20px;
         padding-top: 55px;
         padding-bottom: 45px;
@@ -2519,9 +2330,6 @@ select:focus-visible {
         gap: 10px;
     }
 
-
-    /* CART */
-
     .cart-drawer {
         width: 100%;
         right: -100%;
@@ -2538,9 +2346,6 @@ select:focus-visible {
     .cart-footer {
         padding: 18px;
     }
-
-
-    /* CHECKOUT */
 
     .checkout-overlay {
         padding: 10px;
@@ -2568,9 +2373,6 @@ select:focus-visible {
         padding: 12px;
     }
 
-
-    /* FLOATING WHATSAPP */
-
     .floating-whatsapp {
         right: 15px;
         bottom: 85px;
@@ -2585,9 +2387,6 @@ select:focus-visible {
         font-size: 9px;
     }
 
-
-    /* MOBILE CART */
-
     .mobile-cart-bar {
         display: flex;
     }
@@ -2597,13 +2396,9 @@ select:focus-visible {
     }
 }
 
-
-/* =====================================================
-   27. VERY SMALL MOBILE SCREENS
-===================================================== */
+/* VERY SMALL SCREENS */
 
 @media (max-width: 360px) {
-
     .container {
         width: calc(100% - 24px);
     }
@@ -2632,7 +2427,8 @@ select:focus-visible {
         font-size: 8px;
     }
 
-    .add-to-cart-btn {
+    .add-to-cart-btn,
+    .price-request-button {
         font-size: 8px;
     }
 
@@ -2641,19 +2437,15 @@ select:focus-visible {
     }
 }
 
-
-/* =====================================================
-   28. ACCESSIBILITY AND REDUCED MOTION
-===================================================== */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: .01ms !important;
     }
 }
