@@ -1,307 +1,781 @@
 
-// ==================================
-// TASTE HAVEN RESTAURANT WEBSITE
-// ==================================
+document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // 1. ELEMENTS
+  // ==========================================
 
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-// 1. MOBILE NAVIGATION
+  const openCartButton = document.getElementById("openCartButton");
+  const closeCartButton = document.getElementById("closeCartButton");
+  const cartOverlay = document.getElementById("cartOverlay");
+  const cartDrawer = document.getElementById("cartDrawer");
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+  const cartBadge = document.getElementById("cartBadge");
+  const mobileCartButton = document.getElementById("mobileCartButton");
+  const mobileCartBadge = document.getElementById("mobileCartBadge");
+  const mobileCartTotal = document.getElementById("mobileCartTotal");
 
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-    const isOpen = navLinks.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", isOpen);
+  const cartItems = document.getElementById("cartItems");
+  const cartSubtotal = document.getElementById("cartSubtotal");
+  const clearCartButton = document.getElementById("clearCartButton");
+  const proceedCheckoutButton = document.getElementById("proceedCheckoutButton");
+
+  const checkoutOverlay = document.getElementById("checkoutOverlay");
+  const closeCheckoutButton = document.getElementById("closeCheckoutButton");
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  const customerName = document.getElementById("customerName");
+  const customerPhone = document.getElementById("customerPhone");
+  const orderType = document.getElementById("orderType");
+  const addressGroup = document.getElementById("addressGroup");
+  const customerAddress = document.getElementById("customerAddress");
+  const customerArea = document.getElementById("customerArea");
+  const customerNote = document.getElementById("customerNote");
+
+  const checkoutItems = document.getElementById("checkoutItems");
+  const checkoutTotal = document.getElementById("checkoutTotal");
+  const checkoutButton = document.getElementById("checkoutButton");
+
+  const foodSearch = document.getElementById("foodSearch");
+  const menuFilters = document.getElementById("menuFilters");
+  const menuGrid = document.getElementById("menuGrid");
+  const menuEmptyState = document.getElementById("menuEmptyState");
+
+  const yearElement = document.getElementById("year");
+  const contactWhatsApp = document.getElementById("contactWhatsApp");
+  const floatingWhatsApp = document.getElementById("floatingWhatsApp");
+
+  // ==========================================
+  // 2. SETTINGS
+  // ==========================================
+
+  const STORAGE_KEY = "tasteHavenCart";
+
+  // The WhatsApp number is read from your contact link.
+  // Set its href in index.html to:
+  // https://wa.me/234XXXXXXXXXX
+  // Replace the Xs with your restaurant's real number.
+
+  const currencyFormatter = new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 2
   });
 
-  navLinks.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      navLinks.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
+  let cart = [];
+
+  // ==========================================
+  // 3. GENERAL HELPERS
+  // ==========================================
+
+  function formatPrice(amount) {
+    return currencyFormatter.format(Number(amount) || 0);
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => {
+      const characters = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return characters[character];
     });
-  });
-}
+  }
 
+  function saveCart() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  }
 
-// 2. MENU FILTERS
+  function loadCart() {
+    try {
+      const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const foodCards = document.querySelectorAll(".food-card");
+      if (Array.isArray(savedCart)) {
+        cart = savedCart.filter(item =>
+          item &&
+          typeof item.name === "string" &&
+          Number.isFinite(Number(item.price)) &&
+          Number.isFinite(Number(item.quantity)) &&
+          Number(item.price) >= 0 &&
+          Number(item.quantity) > 0
+        );
+      }
+    } catch (error) {
+      cart = [];
+    }
+  }
 
-filterButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const selectedCategory = button.dataset.filter;
+  // ==========================================
+  // 4. MOBILE NAVIGATION
+  // ==========================================
 
-    filterButtons.forEach(function (btn) {
-      btn.classList.remove("active");
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    button.classList.add("active");
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 
-    foodCards.forEach(function (card) {
-      if (
-        selectedCategory === "all" ||
-        card.dataset.category === selectedCategory
-      ) {
-        card.style.display = "";
+  // ==========================================
+  // 5. FOOD MENU SEARCH AND FILTERING
+  // ==========================================
+
+  let currentFilter = "all";
+
+  function filterMenu() {
+    if (!menuGrid) return;
+
+    const searchTerm = foodSearch
+      ? foodSearch.value.trim().toLowerCase()
+      : "";
+
+    const foodCards = menuGrid.querySelectorAll(".food-card");
+
+    let visibleCount = 0;
+
+    foodCards.forEach(card => {
+      const category = (
+        card.dataset.category || ""
+      ).toLowerCase();
+
+      const searchableText = card.textContent.toLowerCase();
+
+      const matchesCategory =
+        currentFilter === "all" ||
+        category === currentFilter;
+
+      const matchesSearch =
+        searchableText.includes(searchTerm);
+
+      const shouldShow = matchesCategory && matchesSearch;
+
+      card.style.display = shouldShow ? "" : "none";
+
+      if (shouldShow) {
+        visibleCount++;
+      }
+    });
+
+    if (menuEmptyState) {
+      menuEmptyState.style.display =
+        visibleCount === 0 ? "block" : "none";
+    }
+  }
+
+  if (foodSearch) {
+    foodSearch.addEventListener("input", filterMenu);
+  }
+
+  if (menuFilters) {
+    menuFilters.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = (
+          button.dataset.filter || "all"
+        ).toLowerCase();
+
+        menuFilters.querySelectorAll(".filter-btn").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        filterMenu();
+      });
+    });
+  }
+
+  // Links elsewhere on the page can jump to a menu category.
+  document.querySelectorAll("[data-category-link]").forEach(link => {
+    link.addEventListener("click", () => {
+      const category = (
+        link.dataset.categoryLink || "all"
+      ).toLowerCase();
+
+      const matchingButton = document.querySelector(
+        `.filter-btn[data-filter="${category}"]`
+      );
+
+      if (matchingButton) {
+        matchingButton.click();
       } else {
-        card.style.display = "none";
+        currentFilter = category;
+        filterMenu();
       }
     });
   });
-});
 
+  // ==========================================
+  // 6. ADD FOOD TO CART
+  // ==========================================
 
-// 3. SHOPPING CART AND DISCOUNT
+  function getFoodDetails(button) {
+    const card = button.closest(".food-card");
 
-let cart = [];
+    if (!card) return null;
 
-const cartItems = document.getElementById("cartItems");
-const cartCount = document.getElementById("cartCount");
-const cartTotal = document.getElementById("cartTotal");
+    const nameElement = card.querySelector(
+      "h3, .food-name, [data-food-name]"
+    );
 
-const checkoutButton = document.getElementById("checkoutButton");
-const clearCartButton = document.getElementById("clearCartButton");
+    const imageElement = card.querySelector("img");
 
-// 20% discount
-const DISCOUNT_RATE = 0.20;
+    const name =
+      button.dataset.food ||
+      (nameElement ? nameElement.textContent.trim() : "");
 
-// Create a place to display the discount details
-const discountSummary = document.createElement("div");
-discountSummary.id = "discountSummary";
+    const price = Number(button.dataset.price);
 
-if (cartTotal) {
-  cartTotal.insertAdjacentElement("afterend", discountSummary);
-}
+    if (!name || !Number.isFinite(price) || price < 0) {
+      return null;
+    }
 
-
-// DISPLAY CART
-
-function updateCart() {
-  let totalItems = 0;
-  let originalTotal = 0;
-
-  cartItems.innerHTML = "";
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    return {
+      name,
+      price,
+      image: imageElement ? imageElement.src : ""
+    };
   }
 
-  cart.forEach(function (item, index) {
-    const subtotal = item.price * item.quantity;
-
-    totalItems += item.quantity;
-    originalTotal += subtotal;
-
-    const cartItem = document.createElement("div");
-    cartItem.className = "cart-item";
-
-    cartItem.innerHTML = `
-      <div class="cart-item-info">
-        <strong>${item.name}</strong>
-        <p>$${item.price.toFixed(2)} each</p>
-        <p>Subtotal: $${subtotal.toFixed(2)}</p>
-      </div>
-
-      <div class="cart-controls">
-        <button class="quantity-btn decrease-btn" data-index="${index}">−</button>
-        <span>${item.quantity}</span>
-        <button class="quantity-btn increase-btn" data-index="${index}">+</button>
-        <button class="remove-btn remove-item-btn" data-index="${index}">Remove</button>
-      </div>
-    `;
-
-    cartItems.appendChild(cartItem);
-  });
-
-  // Calculate the discount
-  const discountAmount = originalTotal * DISCOUNT_RATE;
-
-  // Calculate the amount customer will pay
-  const finalTotal = originalTotal - discountAmount;
-
-  cartCount.textContent = totalItems;
-
-  // Show discounted total
-  cartTotal.textContent = finalTotal.toFixed(2);
-
-  // Show original price and savings
-  discountSummary.innerHTML = `
-    <p>Original Total: $${originalTotal.toFixed(2)}</p>
-    <p class="discount-saving">
-      20% Discount: -$${discountAmount.toFixed(2)}
-    </p>
-    <p class="final-total">
-      Amount to Pay: $${finalTotal.toFixed(2)}
-    </p>
-  `;
-
-  checkoutButton.disabled = cart.length === 0;
-  clearCartButton.disabled = cart.length === 0;
-}
-
-
-// 4. ADD FOOD TO CART
-
-const addButtons = document.querySelectorAll(".order-button");
-
-addButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const foodName = button.dataset.food;
-    const foodPrice = Number(button.dataset.price);
-
-    const existingItem = cart.find(function (item) {
-      return item.name === foodName;
-    });
+  function addToCart(food) {
+    const existingItem = cart.find(item => item.name === food.name);
 
     if (existingItem) {
-      existingItem.quantity++;
+      existingItem.quantity += 1;
     } else {
       cart.push({
-        name: foodName,
-        price: foodPrice,
+        name: food.name,
+        price: food.price,
+        image: food.image,
         quantity: 1
       });
     }
 
-    updateCart();
-  });
-});
+    saveCart();
+    renderCart();
 
-
-// 5. INCREASE, DECREASE AND REMOVE ITEMS
-
-cartItems.addEventListener("click", function (event) {
-  const index = Number(event.target.dataset.index);
-
-  if (event.target.classList.contains("increase-btn")) {
-    cart[index].quantity++;
+    showNotification(`${food.name} added to your cart.`);
   }
 
-  if (event.target.classList.contains("decrease-btn")) {
-    cart[index].quantity--;
+  document.querySelectorAll(".add-to-cart-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const food = getFoodDetails(button);
 
-    if (cart[index].quantity <= 0) {
-      cart.splice(index, 1);
+      if (!food) {
+        showNotification("Unable to add this item. Please check its details.");
+        return;
+      }
+
+      addToCart(food);
+    });
+  });
+
+  // ==========================================
+  // 7. CART CALCULATIONS
+  // ==========================================
+
+  function getCartCount() {
+    return cart.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+  }
+
+  function getCartTotal() {
+    return cart.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0
+    );
+  }
+
+  // ==========================================
+  // 8. DISPLAY CART
+  // ==========================================
+
+  function renderCart() {
+    const count = getCartCount();
+    const total = getCartTotal();
+
+    if (cartBadge) {
+      cartBadge.textContent = count;
+    }
+
+    if (mobileCartBadge) {
+      mobileCartBadge.textContent = count;
+    }
+
+    if (cartSubtotal) {
+      cartSubtotal.textContent = formatPrice(total);
+    }
+
+    if (mobileCartTotal) {
+      mobileCartTotal.textContent = formatPrice(total);
+    }
+
+    if (cartItems) {
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <p>Your cart is currently empty.</p>
+            <p>Browse our menu and add your favourite meals.</p>
+          </div>
+        `;
+      } else {
+        cartItems.innerHTML = cart.map((item, index) => `
+          <div class="cart-item">
+            <div class="cart-item-details">
+              <h4>${escapeHTML(item.name)}</h4>
+              <p>${formatPrice(item.price)}</p>
+
+              <div class="cart-quantity">
+                <button
+                  type="button"
+                  class="quantity-btn"
+                  data-action="decrease"
+                  data-index="${index}"
+                  aria-label="Decrease quantity"
+                >−</button>
+
+                <span>${item.quantity}</span>
+
+                <button
+                  type="button"
+                  class="quantity-btn"
+                  data-action="increase"
+                  data-index="${index}"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+            </div>
+
+            <div class="cart-item-total">
+              <strong>
+                ${formatPrice(item.price * item.quantity)}
+              </strong>
+
+              <button
+                type="button"
+                class="remove-cart-item"
+                data-action="remove"
+                data-index="${index}"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    if (proceedCheckoutButton) {
+      proceedCheckoutButton.disabled = cart.length === 0;
+    }
+
+    if (clearCartButton) {
+      clearCartButton.disabled = cart.length === 0;
+    }
+
+    updateCheckoutSummary();
+  }
+
+  // ==========================================
+  // 9. CART QUANTITY AND REMOVE BUTTONS
+  // ==========================================
+
+  if (cartItems) {
+    cartItems.addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+
+      if (!button) return;
+
+      const index = Number(button.dataset.index);
+      const action = button.dataset.action;
+
+      if (!Number.isInteger(index) || !cart[index]) return;
+
+      if (action === "increase") {
+        cart[index].quantity += 1;
+      }
+
+      if (action === "decrease") {
+        cart[index].quantity -= 1;
+
+        if (cart[index].quantity <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+
+      if (action === "remove") {
+        cart.splice(index, 1);
+      }
+
+      saveCart();
+      renderCart();
+    });
+  }
+
+  // ==========================================
+  // 10. CLEAR CART
+  // ==========================================
+
+  if (clearCartButton) {
+    clearCartButton.addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      const confirmed = window.confirm(
+        "Are you sure you want to clear your cart?"
+      );
+
+      if (!confirmed) return;
+
+      cart = [];
+
+      saveCart();
+      renderCart();
+
+      showNotification("Your cart has been cleared.");
+    });
+  }
+
+  // ==========================================
+  // 11. OPEN AND CLOSE CART
+  // ==========================================
+
+  function openCart() {
+    if (cartOverlay) {
+      cartOverlay.classList.add("active");
+    }
+
+    if (cartDrawer) {
+      cartDrawer.classList.add("active");
+    }
+
+    document.body.classList.add("cart-open");
+  }
+
+  function closeCart() {
+    if (cartOverlay) {
+      cartOverlay.classList.remove("active");
+    }
+
+    if (cartDrawer) {
+      cartDrawer.classList.remove("active");
+    }
+
+    document.body.classList.remove("cart-open");
+  }
+
+  if (openCartButton) {
+    openCartButton.addEventListener("click", openCart);
+  }
+
+  if (mobileCartButton) {
+    mobileCartButton.addEventListener("click", openCart);
+  }
+
+  if (closeCartButton) {
+    closeCartButton.addEventListener("click", closeCart);
+  }
+
+  if (cartOverlay) {
+    cartOverlay.addEventListener("click", closeCart);
+  }
+
+  // ==========================================
+  // 12. OPEN AND CLOSE CHECKOUT
+  // ==========================================
+
+  function openCheckout() {
+    if (cart.length === 0) {
+      showNotification("Please add food to your cart first.");
+      return;
+    }
+
+    closeCart();
+
+    if (checkoutOverlay) {
+      checkoutOverlay.classList.add("active");
+    }
+
+    document.body.classList.add("checkout-open");
+
+    updateCheckoutSummary();
+    updateAddressVisibility();
+  }
+
+  function closeCheckout() {
+    if (checkoutOverlay) {
+      checkoutOverlay.classList.remove("active");
+    }
+
+    document.body.classList.remove("checkout-open");
+  }
+
+  if (proceedCheckoutButton) {
+    proceedCheckoutButton.addEventListener("click", openCheckout);
+  }
+
+  if (closeCheckoutButton) {
+    closeCheckoutButton.addEventListener("click", closeCheckout);
+  }
+
+  if (checkoutOverlay) {
+    checkoutOverlay.addEventListener("click", event => {
+      if (event.target === checkoutOverlay) {
+        closeCheckout();
+      }
+    });
+  }
+
+  // ==========================================
+  // 13. CHECKOUT ORDER SUMMARY
+  // ==========================================
+
+  function updateCheckoutSummary() {
+    if (checkoutItems) {
+      if (cart.length === 0) {
+        checkoutItems.innerHTML = "<p>Your cart is empty.</p>";
+      } else {
+        checkoutItems.innerHTML = cart.map(item => `
+          <div class="checkout-item">
+            <span>
+              ${escapeHTML(item.name)} × ${item.quantity}
+            </span>
+
+            <strong>
+              ${formatPrice(item.price * item.quantity)}
+            </strong>
+          </div>
+        `).join("");
+      }
+    }
+
+    if (checkoutTotal) {
+      checkoutTotal.textContent = formatPrice(getCartTotal());
     }
   }
 
-  if (event.target.classList.contains("remove-item-btn")) {
-    cart.splice(index, 1);
+  // ==========================================
+  // 14. DELIVERY OR PICKUP
+  // ==========================================
+
+  function updateAddressVisibility() {
+    if (!orderType || !addressGroup) return;
+
+    const isDelivery =
+      orderType.value.toLowerCase() === "delivery";
+
+    addressGroup.style.display = isDelivery ? "" : "none";
+
+    if (customerAddress) {
+      customerAddress.required = isDelivery;
+    }
+
+    if (customerArea) {
+      customerArea.required = isDelivery;
+    }
   }
 
-  updateCart();
-});
-
-
-// 6. CLEAR ENTIRE CART
-
-clearCartButton.addEventListener("click", function () {
-  if (cart.length === 0) return;
-
-  const confirmClear = confirm(
-    "Are you sure you want to clear your cart?"
-  );
-
-  if (confirmClear) {
-    cart = [];
-    updateCart();
-  }
-});
-
-
-// 7. CUSTOMER DELIVERY DETAILS
-
-const customerName = document.getElementById("customerName");
-const customerPhone = document.getElementById("customerPhone");
-const customerAddress = document.getElementById("customerAddress");
-const customerNote = document.getElementById("customerNote");
-
-
-// 8. WHATSAPP CHECKOUT
-
-const restaurantWhatsApp = "2347042302823";
-
-checkoutButton.addEventListener("click", function () {
-  if (cart.length === 0) {
-    alert("Please add food to your cart first.");
-    return;
+  if (orderType) {
+    orderType.addEventListener("change", updateAddressVisibility);
   }
 
-  const name = customerName.value.trim();
-  const phone = customerPhone.value.trim();
-  const address = customerAddress.value.trim();
-  const note = customerNote.value.trim();
+  // ==========================================
+  // 15. GET WHATSAPP NUMBER
+  // ==========================================
 
-  if (!name || !phone || !address) {
-    alert("Please enter your name, phone number and delivery address.");
-    return;
+  function getWhatsAppNumber() {
+    const contactLink =
+      contactWhatsApp ||
+      floatingWhatsApp;
+
+    if (!contactLink) return "";
+
+    const href = contactLink.getAttribute("href") || "";
+
+    const match = href.match(/wa\.me\/(\d+)/i);
+
+    return match ? match[1] : "";
   }
 
-  let orderMessage = "HELLO TASTE HAVEN! I WANT TO PLACE AN ORDER.\n\n";
+  // ==========================================
+  // 16. SEND ORDER TO WHATSAPP
+  // ==========================================
 
-  orderMessage += "CUSTOMER DETAILS\n";
-  orderMessage += "Name: " + name + "\n";
-  orderMessage += "Phone: " + phone + "\n";
-  orderMessage += "Delivery Address: " + address + "\n";
+  function sendOrderToWhatsApp(event) {
+    event.preventDefault();
 
-  if (note) {
-    orderMessage += "Special Instructions: " + note + "\n";
+    if (cart.length === 0) {
+      showNotification("Your cart is empty.");
+      return;
+    }
+
+    if (!checkoutForm || !checkoutForm.reportValidity()) {
+      return;
+    }
+
+    const name = customerName
+      ? customerName.value.trim()
+      : "";
+
+    const phone = customerPhone
+      ? customerPhone.value.trim()
+      : "";
+
+    const selectedOrderType = orderType
+      ? orderType.value
+      : "Delivery";
+
+    const isDelivery =
+      selectedOrderType.toLowerCase() === "delivery";
+
+    const address = customerAddress
+      ? customerAddress.value.trim()
+      : "";
+
+    const area = customerArea
+      ? customerArea.value.trim()
+      : "";
+
+    const note = customerNote
+      ? customerNote.value.trim()
+      : "";
+
+    const whatsappNumber = getWhatsAppNumber();
+
+    if (!whatsappNumber) {
+      showNotification(
+        "Please add your restaurant's WhatsApp number to the contact link in your HTML."
+      );
+      return;
+    }
+
+    let message = `Hello Taste Haven Restaurant!
+
+I would like to place an order.
+
+CUSTOMER DETAILS
+Name: ${name}
+Phone: ${phone}
+Order Type: ${selectedOrderType}`;
+
+    if (isDelivery) {
+      message += `
+Delivery Address: ${address}
+Area: ${area}`;
+    }
+
+    message += `
+
+ORDER DETAILS`;
+
+    cart.forEach((item, index) => {
+      message += `
+${index + 1}. ${item.name}
+Quantity: ${item.quantity}
+Price: ${formatPrice(item.price)}
+Subtotal: ${formatPrice(item.price * item.quantity)}`;
+    });
+
+    message += `
+
+TOTAL: ${formatPrice(getCartTotal())}`;
+
+    if (note) {
+      message += `
+
+Additional Note: ${note}`;
+    }
+
+    message += `
+
+Please confirm my order. Thank you!`;
+
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    closeCheckout();
   }
 
-  orderMessage += "\nMY ORDER\n";
+  if (checkoutForm) {
+    checkoutForm.addEventListener("submit", sendOrderToWhatsApp);
+  }
 
-  let originalTotal = 0;
+  // ==========================================
+  // 17. NOTIFICATION MESSAGE
+  // ==========================================
 
-  cart.forEach(function (item) {
-    const subtotal = item.price * item.quantity;
+  function showNotification(message) {
+    let notification = document.getElementById("siteNotification");
 
-    orderMessage +=
-      item.name + " x " + item.quantity +
-      " = $" + subtotal.toFixed(2) + "\n";
+    if (!notification) {
+      notification = document.createElement("div");
+      notification.id = "siteNotification";
+      notification.className = "site-notification";
+      notification.setAttribute("role", "status");
 
-    originalTotal += subtotal;
+      document.body.appendChild(notification);
+    }
+
+    notification.textContent = message;
+    notification.classList.add("show");
+
+    clearTimeout(notification.hideTimer);
+
+    notification.hideTimer = setTimeout(() => {
+      notification.classList.remove("show");
+    }, 2500);
+  }
+
+  // ==========================================
+  // 18. CURRENT YEAR
+  // ==========================================
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+
+  // ==========================================
+  // 19. ESCAPE KEY
+  // ==========================================
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeCart();
+      closeCheckout();
+
+      if (navLinks) {
+        navLinks.classList.remove("active");
+      }
+
+      if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    }
   });
 
-  // Calculate discount and final payment
-  const discountAmount = originalTotal * DISCOUNT_RATE;
-  const finalTotal = originalTotal - discountAmount;
+  // ==========================================
+  // 20. INITIALISE WEBSITE
+  // ==========================================
 
-  orderMessage += "\nOriginal Total: $" + originalTotal.toFixed(2);
-  orderMessage += "\n20% Discount: -$" + discountAmount.toFixed(2);
-  orderMessage += "\nFINAL AMOUNT TO PAY: $" + finalTotal.toFixed(2);
-  orderMessage += "\n\nPlease confirm my order. Thank you!";
+  loadCart();
+  renderCart();
+  filterMenu();
+  updateAddressVisibility();
 
-  const whatsappURL =
-    "https://wa.me/" +
-    restaurantWhatsApp +
-    "?text=" +
-    encodeURIComponent(orderMessage);
-
-  window.open(whatsappURL, "_blank");
 });
-
-
-// 9. CONTACT WHATSAPP BUTTON
-
-const contactWhatsApp = document.getElementById("contactWhatsApp");
-
-if (contactWhatsApp) {
-  contactWhatsApp.href = "https://wa.me/" + restaurantWhatsApp;
-}
-
-
-// 10. AUTOMATIC COPYRIGHT YEAR
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-
-// INITIAL CART DISPLAY
-
-updateCart();
