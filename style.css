@@ -1,7 +1,7 @@
 
 /* =====================================================
    TASTE HAVEN - PREMIUM NIGERIAN RESTAURANT
-   Main Stylesheet
+   COMPLETE MAIN STYLESHEET
 ===================================================== */
 
 
@@ -1592,7 +1592,6 @@ select:focus-visible {
 
 /* =====================================================
    19. CART ITEM STYLES
-   Used by JavaScript when cart items are created
 ===================================================== */
 
 .cart-item {
@@ -1982,7 +1981,6 @@ select:focus-visible {
     .footer-grid {
         gap: 25px;
     }
-
 }
 
 
@@ -2071,7 +2069,6 @@ select:focus-visible {
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 
@@ -2598,7 +2595,6 @@ select:focus-visible {
     body.cart-visible .mobile-cart-bar {
         display: none;
     }
-
 }
 
 
@@ -2643,7 +2639,6 @@ select:focus-visible {
     .category-card {
         height: 150px;
     }
-
 }
 
 
@@ -2661,113 +2656,4 @@ select:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-
 }
-
-/* ==========================================
-   TASTE HAVEN - RESTORED HERO IMAGE
-========================================== */
-
-.hero {
-    position: relative;
-    min-height: 720px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(7, 24, 17, 0.92) 0%,
-            rgba(7, 24, 17, 0.78) 48%,
-            rgba(7, 24, 17, 0.28) 100%
-        ),
-        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=2000&q=90")
-        center center / cover no-repeat;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding-top: 100px;
-    padding-bottom: 100px;
-}
-
-.hero h1 {
-    max-width: 850px;
-    color: #ffffff;
-    font-family: "Playfair Display", serif;
-    font-size: clamp(42px, 6vw, 76px);
-    line-height: 1.12;
-    margin: 22px 0;
-}
-
-.hero h1 span {
-    display: block;
-    color: #e5bd75;
-}
-
-.hero p {
-    max-width: 650px;
-    color: #f1f1ed;
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.hero-label {
-    display: inline-block;
-    color: #e5bd75;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 32px;
-}
-
-.hero-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 35px;
-    color: #ffffff;
-    font-size: 13px;
-}
-
-@media (max-width: 768px) {
-    .hero {
-        min-height: 650px;
-        background-position: center;
-    }
-
-    .hero-content {
-        padding-top: 85px;
-        padding-bottom: 85px;
-    }
-
-    .hero h1 {
-        font-size: clamp(39px, 10vw, 55px);
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .hero-details {
-        flex-direction: column;
-        gap: 12px;
-    }
-}
-
-
-
-
-
-
-
-
