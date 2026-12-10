@@ -1,49 +1,42 @@
 
 /* =========================================================
    TASTE HAVEN
-   MODERN RESTAURANT WEBSITE
-   Forest Green | Sage | Warm Ivory | Terracotta
+   MODERN PREMIUM RESTAURANT WEBSITE
+   Emerald | Warm Cream | Charcoal | Burnt Orange
 ========================================================= */
 
-/* =========================================================
-   1. DESIGN SYSTEM
-========================================================= */
+/* 1. DESIGN SYSTEM */
 
 :root {
-    --primary: #244D3F;
-    --primary-dark: #17392F;
-    --primary-light: #376653;
+    --primary: #176B4D;
+    --primary-dark: #104B37;
+    --primary-light: #278461;
 
-    --sage: #A8B9A5;
-    --sage-light: #E9EFE8;
+    --accent: #E47745;
+    --accent-dark: #C75D32;
+    --accent-soft: #FFF0E8;
 
-    --accent: #C8754D;
-    --accent-light: #F5E7DF;
-
-    --background: #F7F8F4;
+    --background: #FAF9F6;
     --surface: #FFFFFF;
-    --surface-soft: #F0F2EC;
+    --surface-soft: #F2F0EA;
 
-    --text: #252D29;
-    --text-light: #6F7972;
+    --text: #242A27;
+    --text-light: #747B76;
+    --border: #EAE8E1;
 
-    --border: #E5E9E2;
+    --shadow-sm: 0 3px 12px rgba(30, 45, 37, 0.05);
+    --shadow: 0 10px 30px rgba(30, 45, 37, 0.08);
+    --shadow-lg: 0 18px 45px rgba(30, 45, 37, 0.14);
 
-    --shadow-sm: 0 3px 12px rgba(25, 53, 42, 0.05);
-    --shadow: 0 10px 30px rgba(25, 53, 42, 0.08);
-    --shadow-hover: 0 16px 38px rgba(25, 53, 42, 0.13);
-
-    --radius-sm: 9px;
-    --radius: 15px;
+    --radius-sm: 8px;
+    --radius: 14px;
     --radius-lg: 22px;
 
     --transition: 0.25s ease;
 }
 
 
-/* =========================================================
-   2. RESET AND GENERAL STYLES
-========================================================= */
+/* 2. RESET AND GENERAL STYLES */
 
 * {
     margin: 0;
@@ -53,7 +46,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 95px;
 }
 
 body {
@@ -95,7 +88,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-    outline: 3px solid rgba(200, 117, 77, 0.35);
+    outline: 3px solid rgba(228, 119, 69, 0.35);
     outline-offset: 3px;
 }
 
@@ -109,26 +102,25 @@ section {
 }
 
 .section-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    display: inline-block;
     color: var(--accent);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 1.8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 13px;
 }
 
 .section-heading {
-    text-align: center;
     max-width: 680px;
     margin: 0 auto 42px;
+    text-align: center;
 }
 
 .section-heading h2 {
     color: var(--primary-dark);
     font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
     line-height: 1.2;
     letter-spacing: -1.2px;
     margin-bottom: 13px;
@@ -136,34 +128,30 @@ section {
 
 .section-heading p {
     color: var(--text-light);
-    font-size: 0.97rem;
+    font-size: 0.96rem;
 }
 
 
-/* =========================================================
-   3. ANNOUNCEMENT BAR
-========================================================= */
+/* 3. ANNOUNCEMENT BAR */
 
 .announcement-bar {
+    padding: 9px 15px;
     background: var(--primary-dark);
     color: #FFFFFF;
     text-align: center;
-    padding: 9px 15px;
     font-size: 0.78rem;
     letter-spacing: 0.3px;
 }
 
 .announcement-bar a {
-    color: #D5E3D4;
+    color: #FFD2B9;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 
-/* =========================================================
-   4. HEADER AND NAVIGATION
-========================================================= */
+/* 4. HEADER */
 
 .site-header {
     position: sticky;
@@ -189,13 +177,13 @@ section {
     color: var(--primary-dark);
     font-size: 1.3rem;
     font-weight: 800;
-    letter-spacing: -0.6px;
+    letter-spacing: -0.7px;
     white-space: nowrap;
 }
 
 .logo-icon {
-    width: 39px;
-    height: 39px;
+    width: 40px;
+    height: 40px;
     display: grid;
     place-items: center;
     border-radius: 12px;
@@ -212,20 +200,20 @@ section {
 }
 
 .nav-links a {
-    color: #505B54;
-    font-size: 0.88rem;
+    color: #515B55;
+    font-size: 0.87rem;
     font-weight: 600;
     transition: color var(--transition);
 }
 
 .nav-links a:hover {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .cart-button {
@@ -236,19 +224,19 @@ section {
     gap: 9px;
     min-height: 43px;
     padding: 0 17px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--primary);
     border-radius: 30px;
-    background: #FFFFFF;
-    color: var(--primary-dark);
-    font-size: 0.85rem;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.84rem;
     font-weight: 700;
     transition: all var(--transition);
 }
 
 .cart-button:hover {
-    background: var(--primary);
-    color: #FFFFFF;
-    border-color: var(--primary);
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
 .cart-badge {
@@ -266,25 +254,23 @@ section {
 
 .menu-toggle {
     display: none;
-    width: 42px;
-    height: 42px;
+    width: 41px;
+    height: 41px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: #FFFFFF;
     color: var(--primary-dark);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
 }
 
 
-/* =========================================================
-   5. HERO SECTION
-========================================================= */
+/* 5. HERO SECTION */
 
 .hero-section {
-    padding: 65px 0 75px;
+    padding: 72px 0 80px;
     background:
-        radial-gradient(circle at 85% 20%, rgba(168, 185, 165, 0.19), transparent 28%),
-        linear-gradient(120deg, #F7F8F4 0%, #F0F3ED 100%);
+        radial-gradient(circle at 85% 20%, rgba(23, 107, 77, 0.09), transparent 30%),
+        linear-gradient(120deg, #FAF9F6 0%, #F2F4ED 100%);
     overflow: hidden;
 }
 
@@ -329,13 +315,13 @@ section {
 }
 
 .hero-buttons a {
+    min-height: 49px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 49px;
     padding: 0 23px;
     border-radius: 9px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
     transition: all var(--transition);
 }
@@ -362,28 +348,26 @@ section {
 }
 
 .hero-image {
-    width: 100%;
-    max-width: 460px;
-    height: 390px;
-    justify-self: end;
     position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 380px;
+    justify-self: end;
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 24px;
-    box-shadow: var(--shadow-hover);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
 }
 
 
-/* =========================================================
-   6. BENEFITS SECTION
-========================================================= */
+/* 6. BENEFITS */
 
 .benefits-section {
-    padding: 30px 0;
+    padding: 29px 0;
     background: #FFFFFF;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -403,27 +387,25 @@ section {
     padding: 10px;
 }
 
-.benefit-item h3 {
-    color: var(--primary-dark);
-    font-size: 0.88rem;
-    font-weight: 700;
-}
-
-.benefit-item p {
-    color: var(--text-light);
-    font-size: 0.75rem;
-}
-
 .benefit-item i,
 .benefit-item .icon {
     color: var(--accent);
     font-size: 1.4rem;
 }
 
+.benefit-item h3 {
+    color: var(--primary-dark);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
 
-/* =========================================================
-   7. CATEGORIES SECTION
-========================================================= */
+.benefit-item p {
+    color: var(--text-light);
+    font-size: 0.74rem;
+}
+
+
+/* 7. CATEGORIES */
 
 .categories-section {
     background: #FFFFFF;
@@ -436,32 +418,32 @@ section {
 }
 
 .category-card {
+    min-height: 135px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 11px;
-    min-height: 135px;
+    gap: 10px;
     padding: 20px 12px;
-    background: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    background: var(--background);
     text-align: center;
-    transition: all var(--transition);
     cursor: pointer;
+    transition: all var(--transition);
 }
 
 .category-card:hover {
-    background: var(--sage-light);
-    border-color: var(--sage);
+    background: #EDF4EF;
+    border-color: #B6D0BF;
     transform: translateY(-4px);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow);
 }
 
 .category-card h3 {
     color: var(--primary-dark);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .category-card p {
@@ -470,18 +452,16 @@ section {
 }
 
 
-/* =========================================================
-   8. MENU SECTION
-========================================================= */
+/* 8. MENU */
 
 .menu-section {
     background: var(--background);
 }
 
 .menu-search {
+    position: relative;
     width: min(480px, 100%);
     margin: 0 auto 25px;
-    position: relative;
 }
 
 .menu-search input {
@@ -494,12 +474,12 @@ section {
     color: var(--text);
     font-size: 0.9rem;
     outline: none;
-    transition: border var(--transition), box-shadow var(--transition);
+    transition: all var(--transition);
 }
 
 .menu-search input:focus {
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(36, 77, 63, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 77, 0.09);
 }
 
 .menu-filters {
@@ -518,22 +498,22 @@ section {
     border-radius: 30px;
     background: #FFFFFF;
     color: var(--text-light);
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 0.79rem;
+    font-weight: 700;
     transition: all var(--transition);
 }
 
 .filter-btn:hover,
 .filter-btn.active {
     background: var(--primary);
-    color: #FFFFFF;
     border-color: var(--primary);
+    color: #FFFFFF;
 }
 
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 23px;
+    gap: 22px;
 }
 
 .menu-card {
@@ -541,21 +521,21 @@ section {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    background: #FFFFFF;
     box-shadow: var(--shadow-sm);
     transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .menu-card:hover {
     transform: translateY(-5px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow);
 }
 
 .menu-image {
     width: 100%;
-    height: 175px;
+    height: 170px;
     overflow: hidden;
     background: var(--surface-soft);
 }
@@ -568,19 +548,19 @@ section {
 }
 
 .menu-card:hover .menu-image img {
-    transform: scale(1.045);
+    transform: scale(1.05);
 }
 
 .menu-card-content {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 17px;
+    padding: 16px;
 }
 
 .food-category {
-    color: var(--accent);
-    font-size: 0.68rem;
+    color: var(--accent-dark);
+    font-size: 0.67rem;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -589,17 +569,17 @@ section {
 
 .menu-card h3 {
     color: var(--primary-dark);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.35;
-    margin-bottom: 8px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 7px;
 }
 
 .menu-card-content > p {
     color: var(--text-light);
-    font-size: 0.79rem;
+    font-size: 0.78rem;
     line-height: 1.6;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
 }
 
 .menu-card-bottom {
@@ -615,7 +595,7 @@ section {
 
 .food-price {
     color: var(--primary-dark);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 800;
 }
 
@@ -627,9 +607,9 @@ section {
     border-radius: 7px;
     background: var(--primary);
     color: #FFFFFF;
-    font-size: 0.76rem;
-    font-weight: 700;
-    transition: background var(--transition), transform var(--transition);
+    font-size: 0.75rem;
+    font-weight: 800;
+    transition: all var(--transition);
 }
 
 .add-to-cart-btn:hover,
@@ -643,23 +623,21 @@ section {
 }
 
 .price-request-button:hover {
-    background: #A95D3C;
+    background: var(--accent-dark);
 }
 
 .menu-empty-state {
     grid-column: 1 / -1;
     padding: 45px 20px;
-    color: var(--text-light);
-    text-align: center;
-    background: #FFFFFF;
     border: 1px dashed var(--border);
     border-radius: var(--radius);
+    background: #FFFFFF;
+    color: var(--text-light);
+    text-align: center;
 }
 
 
-/* =========================================================
-   9. SPECIALS SECTION
-========================================================= */
+/* 9. SPECIALS */
 
 .specials-section {
     background: var(--primary-dark);
@@ -686,7 +664,7 @@ section {
 }
 
 .specials-content .section-tag {
-    color: #D9A47C;
+    color: #FFB58E;
 }
 
 .specials-content h2 {
@@ -698,35 +676,33 @@ section {
 }
 
 .specials-content p {
-    color: rgba(255, 255, 255, 0.76);
+    color: rgba(255, 255, 255, 0.78);
     font-size: 0.95rem;
     line-height: 1.8;
     margin-bottom: 24px;
 }
 
 .specials-content a {
+    min-height: 47px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 47px;
     padding: 0 21px;
     border-radius: 8px;
-    background: #FFFFFF;
-    color: var(--primary-dark);
+    background: var(--accent);
+    color: #FFFFFF;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 800;
     transition: all var(--transition);
 }
 
 .specials-content a:hover {
-    background: var(--sage-light);
+    background: var(--accent-dark);
     transform: translateY(-2px);
 }
 
 
-/* =========================================================
-   10. ABOUT SECTION
-========================================================= */
+/* 10. ABOUT */
 
 .about-section {
     background: #FFFFFF;
@@ -740,7 +716,7 @@ section {
 }
 
 .about-image {
-    height: 390px;
+    height: 380px;
     overflow: hidden;
     border-radius: var(--radius-lg);
 }
@@ -767,9 +743,7 @@ section {
 }
 
 
-/* =========================================================
-   11. GALLERY SECTION
-========================================================= */
+/* 11. GALLERY */
 
 .gallery-section {
     background: var(--surface-soft);
@@ -800,9 +774,7 @@ section {
 }
 
 
-/* =========================================================
-   12. REVIEWS SECTION
-========================================================= */
+/* 12. REVIEWS */
 
 .reviews-section {
     background: #FFFFFF;
@@ -816,13 +788,13 @@ section {
 
 .review-card {
     padding: 26px;
-    background: var(--background);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    background: var(--background);
 }
 
 .review-stars {
-    color: #D69A45;
+    color: #E49A3D;
     font-size: 1rem;
     letter-spacing: 3px;
     margin-bottom: 15px;
@@ -849,9 +821,7 @@ section {
 }
 
 
-/* =========================================================
-   13. FAQ SECTION
-========================================================= */
+/* 13. FAQ */
 
 .faq-section {
     background: var(--background);
@@ -865,9 +835,9 @@ section {
 .faq-item {
     margin-bottom: 12px;
     padding: 0 20px;
-    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 11px;
+    background: #FFFFFF;
 }
 
 .faq-item summary {
@@ -875,7 +845,7 @@ section {
     padding: 19px 28px 19px 0;
     color: var(--primary-dark);
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     list-style: none;
 }
@@ -887,8 +857,8 @@ section {
 .faq-item summary::after {
     content: "+";
     position: absolute;
-    right: 0;
     top: 50%;
+    right: 0;
     transform: translateY(-50%);
     color: var(--accent);
     font-size: 1.35rem;
@@ -906,19 +876,17 @@ section {
 }
 
 
-/* =========================================================
-   14. CONTACT SECTION
-========================================================= */
+/* 14. CONTACT */
 
 .contact-section {
-    background: var(--sage-light);
+    background: #EDF3ED;
 }
 
 .contact-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
     align-items: center;
+    gap: 50px;
 }
 
 .contact-content h2 {
@@ -937,21 +905,19 @@ section {
 
 .contact-content a {
     color: var(--primary);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .contact-content a:hover {
-    color: var(--accent);
+    color: var(--accent-dark);
 }
 
 
-/* =========================================================
-   15. FOOTER
-========================================================= */
+/* 15. FOOTER */
 
 .site-footer {
     padding: 60px 0 0;
-    background: #17392F;
+    background: #103C2D;
     color: #FFFFFF;
 }
 
@@ -969,7 +935,7 @@ section {
 
 .footer-brand p {
     max-width: 300px;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.72);
     font-size: 0.85rem;
     line-height: 1.8;
 }
@@ -993,21 +959,19 @@ section {
 
 .footer-links a:hover,
 .footer-contact a:hover {
-    color: #D9A47C;
+    color: #FFB58E;
 }
 
 .footer-bottom {
     padding: 20px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.62);
     font-size: 0.78rem;
     text-align: center;
 }
 
 
-/* =========================================================
-   16. CART OVERLAY AND DRAWER
-========================================================= */
+/* 16. SHOPPING CART */
 
 .cart-overlay {
     position: fixed;
@@ -1015,7 +979,7 @@ section {
     z-index: 2000;
     display: flex;
     justify-content: flex-end;
-    background: rgba(12, 27, 21, 0.52);
+    background: rgba(12, 27, 21, 0.58);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition), visibility var(--transition);
@@ -1054,6 +1018,7 @@ section {
 .cart-header h2 {
     color: var(--primary-dark);
     font-size: 1.15rem;
+    font-weight: 800;
 }
 
 #closeCartButton {
@@ -1068,8 +1033,8 @@ section {
 }
 
 #closeCartButton:hover {
-    background: var(--accent-light);
-    color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
 }
 
 .cart-items {
@@ -1124,19 +1089,19 @@ section {
     background: var(--surface-soft);
     color: var(--primary-dark);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 800;
     transition: background var(--transition);
 }
 
 .quantity-btn:hover {
-    background: var(--sage);
+    background: #DCE9DF;
 }
 
 .cart-quantity span {
     min-width: 14px;
     color: var(--text);
     font-size: 0.83rem;
-    font-weight: 700;
+    font-weight: 800;
     text-align: center;
 }
 
@@ -1156,13 +1121,13 @@ section {
 .remove-cart-item {
     border: 0;
     background: transparent;
-    color: #B85E4D;
+    color: #C45C48;
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .remove-cart-item:hover {
-    color: #8D352A;
+    color: #923D30;
     text-decoration: underline;
 }
 
@@ -1173,15 +1138,15 @@ section {
     justify-content: center;
     align-items: center;
     gap: 9px;
+    padding: 30px;
     color: var(--text-light);
     text-align: center;
-    padding: 30px;
 }
 
 .empty-cart p:first-child {
     color: var(--primary-dark);
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .empty-cart p:last-child {
@@ -1215,7 +1180,7 @@ section {
     min-height: 47px;
     border-radius: 8px;
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 800;
     transition: all var(--transition);
 }
 
@@ -1251,13 +1216,11 @@ section {
 }
 
 .clear-cart-button:hover {
-    color: var(--accent);
+    color: var(--accent-dark);
 }
 
 
-/* =========================================================
-   17. CHECKOUT MODAL
-========================================================= */
+/* 17. CHECKOUT */
 
 .checkout-overlay {
     position: fixed;
@@ -1267,7 +1230,7 @@ section {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(12, 27, 21, 0.6);
+    background: rgba(12, 27, 21, 0.62);
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition), visibility var(--transition);
@@ -1282,9 +1245,9 @@ section {
     width: min(540px, 100%);
     max-height: 90vh;
     overflow-y: auto;
-    background: #FFFFFF;
     border-radius: 17px;
-    box-shadow: var(--shadow-hover);
+    background: #FFFFFF;
+    box-shadow: var(--shadow-lg);
     transform: translateY(15px);
     transition: transform var(--transition);
 }
@@ -1301,8 +1264,8 @@ section {
     align-items: center;
     justify-content: space-between;
     padding: 20px 24px;
-    background: #FFFFFF;
     border-bottom: 1px solid var(--border);
+    background: #FFFFFF;
 }
 
 .checkout-header h2 {
@@ -1321,8 +1284,8 @@ section {
 }
 
 #closeCheckoutButton:hover {
-    background: var(--accent-light);
-    color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-dark);
 }
 
 #checkoutForm {
@@ -1338,7 +1301,7 @@ section {
     margin-bottom: 7px;
     color: var(--primary-dark);
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .form-group input,
@@ -1353,7 +1316,7 @@ section {
     color: var(--text);
     font-size: 0.86rem;
     outline: none;
-    transition: border var(--transition), box-shadow var(--transition);
+    transition: all var(--transition);
 }
 
 .form-group textarea {
@@ -1364,16 +1327,16 @@ section {
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    border-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(36, 77, 63, 0.08);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 77, 0.09);
 }
 
 .checkout-order-summary {
     margin: 20px 0;
     padding: 17px;
-    background: var(--background);
     border: 1px solid var(--border);
     border-radius: 10px;
+    background: var(--background);
 }
 
 .checkout-order-summary h3 {
@@ -1417,7 +1380,7 @@ section {
     background: var(--primary);
     color: #FFFFFF;
     font-size: 0.87rem;
-    font-weight: 700;
+    font-weight: 800;
     transition: background var(--transition);
 }
 
@@ -1426,9 +1389,7 @@ section {
 }
 
 
-/* =========================================================
-   18. FLOATING WHATSAPP BUTTON
-========================================================= */
+/* 18. WHATSAPP BUTTON */
 
 .floating-whatsapp {
     position: fixed;
@@ -1440,7 +1401,7 @@ section {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #25D366;
+    background: #20C76A;
     color: #FFFFFF;
     font-size: 1.55rem;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
@@ -1452,9 +1413,7 @@ section {
 }
 
 
-/* =========================================================
-   19. MOBILE CART BAR
-========================================================= */
+/* 19. MOBILE CART BAR */
 
 .mobile-cart-button {
     display: none;
@@ -1472,9 +1431,9 @@ section {
     border-radius: 10px;
     background: var(--primary);
     color: #FFFFFF;
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--shadow-lg);
     font-size: 0.86rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .mobile-cart-button span {
@@ -1489,9 +1448,7 @@ section {
 }
 
 
-/* =========================================================
-   20. NOTIFICATION
-========================================================= */
+/* 20. NOTIFICATIONS */
 
 .site-notification {
     position: fixed;
@@ -1504,8 +1461,8 @@ section {
     background: var(--primary-dark);
     color: #FFFFFF;
     font-size: 0.84rem;
-    font-weight: 600;
-    box-shadow: var(--shadow-hover);
+    font-weight: 700;
+    box-shadow: var(--shadow-lg);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
@@ -1519,12 +1476,9 @@ section {
 }
 
 
-/* =========================================================
-   21. TABLET RESPONSIVE DESIGN
-========================================================= */
+/* 21. TABLET */
 
 @media (max-width: 1050px) {
-
     .container {
         width: min(100% - 34px, 960px);
     }
@@ -1560,12 +1514,9 @@ section {
 }
 
 
-/* =========================================================
-   22. SMALL TABLET AND LARGE MOBILE
-========================================================= */
+/* 22. SMALL TABLET */
 
 @media (max-width: 850px) {
-
     section {
         padding: 70px 0;
     }
@@ -1589,8 +1540,8 @@ section {
         align-items: stretch;
         gap: 0;
         padding: 10px 22px 18px;
-        background: #FFFFFF;
         border-bottom: 1px solid var(--border);
+        background: #FFFFFF;
         box-shadow: var(--shadow);
     }
 
@@ -1663,12 +1614,9 @@ section {
 }
 
 
-/* =========================================================
-   23. MOBILE RESPONSIVE DESIGN
-========================================================= */
+/* 23. MOBILE */
 
 @media (max-width: 600px) {
-
     body {
         padding-bottom: 65px;
     }
@@ -1690,8 +1638,8 @@ section {
     }
 
     .announcement-bar {
-        font-size: 0.7rem;
         padding: 8px 10px;
+        font-size: 0.7rem;
     }
 
     .header-container {
@@ -1734,8 +1682,8 @@ section {
     }
 
     .hero-content {
-        text-align: center;
         margin: 0 auto;
+        text-align: center;
     }
 
     .hero-content h1 {
@@ -1763,13 +1711,13 @@ section {
     .hero-image {
         width: 100%;
         max-width: 390px;
-        height: 250px;
+        height: 245px;
         justify-self: center;
         margin: 0 auto;
     }
 
     .hero-image img {
-        border-radius: 17px;
+        border-radius: 16px;
     }
 
     .benefits-section {
@@ -2009,12 +1957,9 @@ section {
 }
 
 
-/* =========================================================
-   24. SMALL MOBILE PHONES
-========================================================= */
+/* 24. SMALL PHONES */
 
 @media (max-width: 380px) {
-
     .container {
         width: calc(100% - 24px);
     }
@@ -2071,12 +2016,9 @@ section {
 }
 
 
-/* =========================================================
-   25. ACCESSIBILITY AND REDUCED MOTION
-========================================================= */
+/* 25. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
