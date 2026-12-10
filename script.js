@@ -53,11 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const STORAGE_KEY = "tasteHavenCart";
 
-  // The WhatsApp number is read from your contact link.
-  // Set its href in index.html to:
-  // https://wa.me/234XXXXXXXXXX
-  // Replace the Xs with your restaurant's real number.
-
   const currencyFormatter = new Intl.NumberFormat("en-NG", {
     style: "currency",
     currency: "NGN",
@@ -89,12 +84,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function saveCart() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    } catch (error) {
+      console.error("Unable to save cart:", error);
+      showNotification("Your cart could not be saved in this browser.");
+    }
   }
 
   function loadCart() {
     try {
-      const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      const savedCart = JSON.parse(
+        localStorage.getItem(STORAGE_KEY)
+      );
 
       if (Array.isArray(savedCart)) {
         cart = savedCart.filter(item =>
@@ -103,10 +105,17 @@ document.addEventListener("DOMContentLoaded", () => {
           Number.isFinite(Number(item.price)) &&
           Number.isFinite(Number(item.quantity)) &&
           Number(item.price) >= 0 &&
+          Number.isInteger(Number(item.quantity)) &&
           Number(item.quantity) > 0
-        );
+        ).map(item => ({
+          name: item.name,
+          price: Number(item.price),
+          image: typeof item.image === "string" ? item.image : "",
+          quantity: Number(item.quantity)
+        }));
       }
     } catch (error) {
+      console.error("Unable to load saved cart:", error);
       cart = [];
     }
   }
@@ -199,6 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Links elsewhere on the page can jump to a menu category.
+
   document.querySelectorAll("[data-category-link]").forEach(link => {
     link.addEventListener("click", () => {
       const category = (
@@ -251,7 +261,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function addToCart(food) {
-    const existingItem = cart.find(item => item.name === food.name);
+    const existingItem = cart.find(
+      item => item.name === food.name
+    );
 
     if (existingItem) {
       existingItem.quantity += 1;
@@ -275,7 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const food = getFoodDetails(button);
 
       if (!food) {
-        showNotification("Unable to add this item. Please check its details.");
+        showNotification(
+          "Unable to add this item. Please check its details."
+        );
         return;
       }
 
@@ -386,6 +400,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (clearCartButton) {
       clearCartButton.disabled = cart.length === 0;
+    }
+
+    if (checkoutButton) {
+      checkoutButton.disabled = cart.length === 0;
     }
 
     updateCheckoutSummary();
@@ -599,8 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getWhatsAppNumber() {
     const contactLink =
-      contactWhatsApp ||
-      floatingWhatsApp;
+      contactWhatsApp || floatingWhatsApp;
 
     if (!contactLink) return "";
 
@@ -707,7 +724,11 @@ Please confirm my order. Thank you!`;
     const whatsappURL =
       `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.open(
+      whatsappURL,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
     closeCheckout();
   }
