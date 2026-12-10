@@ -1,9 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ==========================================
-    // 1. GET WEBSITE ELEMENTS
-    // ==========================================
+    // =====================================================
+    // 1. WEBSITE ELEMENTS
+    // =====================================================
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -54,9 +54,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const currentYear = document.getElementById("currentYear");
 
-    // ==========================================
-    // 2. SETTINGS
-    // ==========================================
+    // =====================================================
+    // 2. WEBSITE SETTINGS
+    // =====================================================
 
     const STORAGE_KEY = "tasteHavenCart";
 
@@ -67,15 +67,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     let cart = [];
-
     let currentFilter = "all";
+    let notificationTimer = null;
 
-    // ==========================================
-    // 3. GENERAL FUNCTIONS
-    // ==========================================
+    // =====================================================
+    // 3. GENERAL HELPERS
+    // =====================================================
 
     function formatPrice(amount) {
-        return currencyFormatter.format(Number(amount) || 0);
+
+        const value = Number(amount);
+
+        return currencyFormatter.format(
+            Number.isFinite(value) ? value : 0
+        );
+
     }
 
     function escapeHTML(value) {
@@ -108,28 +114,41 @@ document.addEventListener("DOMContentLoaded", () => {
             notification.className = "site-notification";
 
             notification.setAttribute("role", "status");
+            notification.setAttribute("aria-live", "polite");
 
             document.body.appendChild(notification);
 
         }
 
         notification.textContent = message;
-
         notification.classList.add("show");
 
-        clearTimeout(notification.hideTimer);
+        clearTimeout(notificationTimer);
 
-        notification.hideTimer = setTimeout(() => {
+        notificationTimer = setTimeout(() => {
 
             notification.classList.remove("show");
 
-        }, 2500);
+        }, 2800);
 
     }
 
-    // ==========================================
-    // 4. SAVE CART
-    // ==========================================
+    function setButtonDisabled(button, disabled) {
+
+        if (!button) return;
+
+        button.disabled = disabled;
+
+        button.setAttribute(
+            "aria-disabled",
+            String(disabled)
+        );
+
+    }
+
+    // =====================================================
+    // 4. CART STORAGE
+    // =====================================================
 
     function saveCart() {
 
@@ -140,55 +159,72 @@ document.addEventListener("DOMContentLoaded", () => {
                 JSON.stringify(cart)
             );
 
+            return true;
+
         } catch (error) {
 
-            console.error("Unable to save cart:", error);
+            console.error("Cart storage error:", error);
 
-            showNotification("Unable to save your cart.");
+            showNotification(
+                "Your cart could not be saved in this browser."
+            );
+
+            return false;
 
         }
 
     }
 
-    // ==========================================
-    // 5. LOAD SAVED CART
-    // ==========================================
-
     function loadCart() {
 
         try {
 
-            const savedCart = JSON.parse(
-                localStorage.getItem(STORAGE_KEY)
-            );
+            const savedCart = localStorage.getItem(STORAGE_KEY);
 
-            if (Array.isArray(savedCart)) {
+            if (!savedCart) {
 
-                cart = savedCart.filter(item => {
+                cart = [];
+                return;
+
+            }
+
+            const parsedCart = JSON.parse(savedCart);
+
+            if (!Array.isArray(parsedCart)) {
+
+                cart = [];
+                return;
+
+            }
+
+            cart = parsedCart
+                .filter(item => {
 
                     return (
                         item &&
                         typeof item.name === "string" &&
+                        item.name.trim() !== "" &&
                         Number.isFinite(Number(item.price)) &&
                         Number(item.price) > 0 &&
                         Number.isInteger(Number(item.quantity)) &&
                         Number(item.quantity) > 0
                     );
 
-                }).map(item => ({
+                })
+                .map(item => ({
 
-                    name: item.name,
+                    name: item.name.trim(),
                     price: Number(item.price),
-                    image: typeof item.image === "string" ? item.image : "",
+                    image: typeof item.image === "string"
+                        ? item.image
+                        : "",
                     quantity: Number(item.quantity)
 
                 }));
 
-            }
-
         } catch (error) {
 
-            console.error("Unable to load cart:", error);
+            console.error("Unable to load saved cart:", error);
 
             cart = [];
 
@@ -196,9 +232,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
-    // 6. MOBILE NAVIGATION
-    // ==========================================
+    // =====================================================
+    // 5. MOBILE NAVIGATION
+    // =====================================================
+
+    function closeMobileNavigation() {
+
+        if (navLinks) {
+
+            navLinks.classList.remove("active");
+
+        }
+
+        if (menuToggle) {
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    }
 
     if (menuToggle && navLinks) {
 
@@ -217,21 +269,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         navLinks.querySelectorAll("a").forEach(link => {
 
-            link.addEventListener("click", () => {
-
-                navLinks.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            });
+            link.addEventListener("click", closeMobileNavigation);
 
         });
 
     }
 
-    // ==========================================
-    // 7. MENU SEARCH AND FILTERING
-    // ==========================================
+    // =====================================================
+    // 6. MENU SEARCH AND FILTERS
+    // =====================================================
 
     function filterMenu() {
 
@@ -240,9 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const searchTerm = foodSearch
             ? foodSearch.value.trim().toLowerCase()
             : "";
-
-        // IMPORTANT:
-        // The new HTML uses .menu-card, not .food-card.
 
         const foodCards = menuGrid.querySelectorAll(".menu-card");
 
@@ -254,7 +297,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.dataset.category || ""
             ).toLowerCase();
 
-            const searchableText = card.textContent.toLowerCase();
+            const searchableText = (
+                card.textContent || ""
+            ).toLowerCase();
 
             const matchesCategory =
                 currentFilter === "all" ||
@@ -266,18 +311,19 @@ document.addEventListener("DOMContentLoaded", () => {
             const shouldShow =
                 matchesCategory && matchesSearch;
 
-            card.style.display = shouldShow ? "" : "none";
+            card.hidden = !shouldShow;
 
             if (shouldShow) {
+
                 visibleCount++;
+
             }
 
         });
 
         if (menuEmptyState) {
 
-            menuEmptyState.style.display =
-                visibleCount === 0 ? "block" : "none";
+            menuEmptyState.hidden = visibleCount !== 0;
 
         }
 
@@ -302,10 +348,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 menuFilters.querySelectorAll(".filter-btn").forEach(item => {
 
                     item.classList.remove("active");
+                    item.setAttribute("aria-pressed", "false");
 
                 });
 
                 button.classList.add("active");
+                button.setAttribute("aria-pressed", "true");
 
                 filterMenu();
 
@@ -315,9 +363,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
-    // 8. CATEGORY CARDS
-    // ==========================================
+    // =====================================================
+    // 7. CATEGORY NAVIGATION
+    // =====================================================
 
     document.querySelectorAll("[data-category-link]").forEach(link => {
 
@@ -341,29 +389,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // ==========================================
-    // 9. GET FOOD DETAILS
-    // ==========================================
+    // =====================================================
+    // 8. GET FOOD DETAILS
+    // =====================================================
 
     function getFoodDetails(button) {
-
-        // The new HTML uses .menu-card.
 
         const card = button.closest(".menu-card");
 
         if (!card) return null;
 
         const nameElement = card.querySelector("h3");
-
         const imageElement = card.querySelector("img");
 
-        const name =
+        const name = (
             button.dataset.food ||
-            (nameElement ? nameElement.textContent.trim() : "");
+            (nameElement ? nameElement.textContent.trim() : "")
+        ).trim();
 
         const price = Number(button.dataset.price);
-
-        // Never allow a zero or invalid price.
 
         if (
             !name ||
@@ -377,17 +421,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return {
 
-            name: name,
-            price: price,
+            name,
+            price,
             image: imageElement ? imageElement.src : ""
 
         };
 
     }
 
-    // ==========================================
-    // 10. ADD ITEMS TO CART
-    // ==========================================
+    // =====================================================
+    // 9. ADD ITEMS TO CART
+    // =====================================================
 
     function addToCart(food) {
 
@@ -399,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (existingItem) {
 
-            existingItem.quantity += 1;
+            existingItem.quantity++;
 
         } else {
 
@@ -415,7 +459,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         saveCart();
-
         renderCart();
 
         showNotification(
@@ -423,8 +466,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
     }
-
-    // Event delegation allows all new menu buttons to work.
 
     document.addEventListener("click", event => {
 
@@ -452,9 +493,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // ==========================================
-    // 11. CART CALCULATIONS
-    // ==========================================
+    // =====================================================
+    // 10. CART CALCULATIONS
+    // =====================================================
 
     function getCartCount() {
 
@@ -470,37 +511,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
         return cart.reduce((total, item) => {
 
-            return total + (item.price * item.quantity);
+            return total + item.price * item.quantity;
 
         }, 0);
 
     }
 
-    // ==========================================
-    // 12. DISPLAY CART
-    // ==========================================
+    // =====================================================
+    // 11. UPDATE CART BUTTONS
+    // =====================================================
 
-    function renderCart() {
+    function updateCartButtons() {
 
         const count = getCartCount();
-
         const total = getCartTotal();
+        const isEmpty = cart.length === 0;
 
         if (cartBadge) {
+
             cartBadge.textContent = count;
+
         }
 
         if (mobileCartBadge) {
+
             mobileCartBadge.textContent = count;
+
         }
 
         if (mobileCartTotal) {
+
             mobileCartTotal.textContent = formatPrice(total);
+
         }
 
         if (cartSubtotal) {
+
             cartSubtotal.textContent = formatPrice(total);
+
         }
+
+        setButtonDisabled(proceedCheckoutButton, isEmpty);
+        setButtonDisabled(clearCartButton, isEmpty);
+        setButtonDisabled(checkoutButton, isEmpty);
+
+    }
+
+    // =====================================================
+    // 12. DISPLAY CART
+    // =====================================================
+
+    function renderCart() {
+
+        updateCartButtons();
 
         if (cartItems) {
 
@@ -532,17 +595,17 @@ document.addEventListener("DOMContentLoaded", () => {
                                     class="quantity-btn"
                                     data-action="decrease"
                                     data-index="${index}"
-                                    aria-label="Decrease quantity"
+                                    aria-label="Decrease ${escapeHTML(item.name)} quantity"
                                 >−</button>
 
-                                <span>${item.quantity}</span>
+                                <span aria-live="polite">${item.quantity}</span>
 
                                 <button
                                     type="button"
                                     class="quantity-btn"
                                     data-action="increase"
                                     data-index="${index}"
-                                    aria-label="Increase quantity"
+                                    aria-label="Increase ${escapeHTML(item.name)} quantity"
                                 >+</button>
 
                             </div>
@@ -574,31 +637,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        if (proceedCheckoutButton) {
-
-            proceedCheckoutButton.disabled = cart.length === 0;
-
-        }
-
-        if (clearCartButton) {
-
-            clearCartButton.disabled = cart.length === 0;
-
-        }
-
-        if (checkoutButton) {
-
-            checkoutButton.disabled = cart.length === 0;
-
-        }
-
         updateCheckoutSummary();
 
     }
 
-    // ==========================================
-    // 13. CART QUANTITY BUTTONS
-    // ==========================================
+    // =====================================================
+    // 13. CART QUANTITY AND REMOVE BUTTONS
+    // =====================================================
 
     if (cartItems) {
 
@@ -609,22 +654,24 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!button) return;
 
             const index = Number(button.dataset.index);
-
             const action = button.dataset.action;
 
-            if (!Number.isInteger(index) || !cart[index]) {
+            if (
+                !Number.isInteger(index) ||
+                !cart[index]
+            ) {
+
                 return;
+
             }
 
             if (action === "increase") {
 
-                cart[index].quantity += 1;
+                cart[index].quantity++;
 
-            }
+            } else if (action === "decrease") {
 
-            if (action === "decrease") {
-
-                cart[index].quantity -= 1;
+                cart[index].quantity--;
 
                 if (cart[index].quantity <= 0) {
 
@@ -632,25 +679,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-            }
-
-            if (action === "remove") {
+            } else if (action === "remove") {
 
                 cart.splice(index, 1);
+
+                showNotification("Item removed from your cart.");
+
+            } else {
+
+                return;
 
             }
 
             saveCart();
-
             renderCart();
 
         });
 
     }
 
-    // ==========================================
+    // =====================================================
     // 14. CLEAR CART
-    // ==========================================
+    // =====================================================
 
     if (clearCartButton) {
 
@@ -667,7 +717,6 @@ document.addEventListener("DOMContentLoaded", () => {
             cart = [];
 
             saveCart();
-
             renderCart();
 
             showNotification("Your cart has been cleared.");
@@ -676,32 +725,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
+    // =====================================================
     // 15. OPEN AND CLOSE CART
-    // ==========================================
+    // =====================================================
 
     function openCart() {
 
+        closeMobileNavigation();
+
         if (cartOverlay) {
+
             cartOverlay.classList.add("active");
+
         }
 
         if (cartDrawer) {
+
             cartDrawer.classList.add("active");
+
         }
 
         document.body.classList.add("cart-open");
+
+        if (closeCartButton) {
+
+            closeCartButton.focus();
+
+        }
 
     }
 
     function closeCart() {
 
         if (cartOverlay) {
+
             cartOverlay.classList.remove("active");
+
         }
 
         if (cartDrawer) {
+
             cartDrawer.classList.remove("active");
+
         }
 
         document.body.classList.remove("cart-open");
@@ -746,15 +811,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
+    // =====================================================
     // 16. OPEN AND CLOSE CHECKOUT
-    // ==========================================
+    // =====================================================
 
     function openCheckout() {
 
         if (cart.length === 0) {
 
-            showNotification("Please add meals to your cart first.");
+            showNotification(
+                "Please add meals to your cart first."
+            );
 
             return;
 
@@ -771,8 +838,13 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.add("checkout-open");
 
         updateCheckoutSummary();
-
         updateAddressVisibility();
+
+        if (customerName) {
+
+            customerName.focus();
+
+        }
 
     }
 
@@ -814,9 +886,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
-    // 17. CHECKOUT SUMMARY
-    // ==========================================
+    // =====================================================
+    // 17. CHECKOUT ORDER SUMMARY
+    // =====================================================
 
     function updateCheckoutSummary() {
 
@@ -824,7 +896,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (cart.length === 0) {
 
-                checkoutItems.innerHTML = "<p>Your cart is empty.</p>";
+                checkoutItems.innerHTML = `
+                    <p>Your cart is empty.</p>
+                `;
 
             } else {
 
@@ -856,9 +930,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
+    // =====================================================
     // 18. DELIVERY AND PICKUP
-    // ==========================================
+    // =====================================================
 
     function updateAddressVisibility() {
 
@@ -892,9 +966,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
-    // 19. GET RESTAURANT WHATSAPP NUMBER
-    // ==========================================
+    // =====================================================
+    // 19. RESTAURANT WHATSAPP NUMBER
+    // =====================================================
 
     function getWhatsAppNumber() {
 
@@ -911,30 +985,86 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ==========================================
-    // 20. SEND ORDER TO WHATSAPP
-    // ==========================================
+    // =====================================================
+    // 20. CUSTOMER ORDER VALIDATION
+    // =====================================================
 
-    function sendOrderToWhatsApp(event) {
+    function validateCustomerDetails() {
 
-        event.preventDefault();
+        if (!customerName || !customerPhone || !orderType) {
 
-        if (cart.length === 0) {
+            showNotification(
+                "The checkout form is missing required fields."
+            );
 
-            showNotification("Your cart is empty.");
-
-            return;
-
-        }
-
-        if (!checkoutForm.reportValidity()) {
-
-            return;
+            return false;
 
         }
 
         const name = customerName.value.trim();
+        const phone = customerPhone.value.trim();
 
+        if (name.length < 2) {
+
+            showNotification(
+                "Please enter your full name."
+            );
+
+            customerName.focus();
+
+            return false;
+
+        }
+
+        const digits = phone.replace(/\D/g, "");
+
+        if (digits.length < 10 || digits.length > 15) {
+
+            showNotification(
+                "Please enter a valid phone number."
+            );
+
+            customerPhone.focus();
+
+            return false;
+
+        }
+
+        if (
+            orderType.value.toLowerCase() === "delivery" &&
+            (
+                !customerAddress ||
+                !customerAddress.value.trim() ||
+                !customerArea ||
+                !customerArea.value.trim()
+            )
+        ) {
+
+            showNotification(
+                "Please enter your delivery address and area."
+            );
+
+            if (customerAddress) {
+
+                customerAddress.focus();
+
+            }
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    // =====================================================
+    // 21. CREATE WHATSAPP ORDER MESSAGE
+    // =====================================================
+
+    function createOrderMessage() {
+
+        const name = customerName.value.trim();
         const phone = customerPhone.value.trim();
 
         const selectedOrderType = orderType.value;
@@ -942,23 +1072,17 @@ document.addEventListener("DOMContentLoaded", () => {
         const isDelivery =
             selectedOrderType.toLowerCase() === "delivery";
 
-        const address = customerAddress.value.trim();
+        const address = customerAddress
+            ? customerAddress.value.trim()
+            : "";
 
-        const area = customerArea.value.trim();
+        const area = customerArea
+            ? customerArea.value.trim()
+            : "";
 
-        const note = customerNote.value.trim();
-
-        const whatsappNumber = getWhatsAppNumber();
-
-        if (!whatsappNumber) {
-
-            showNotification(
-                "Please add the restaurant WhatsApp number to your HTML."
-            );
-
-            return;
-
-        }
+        const note = customerNote
+            ? customerNote.value.trim()
+            : "";
 
         let message = `Hello Taste Haven!
 
@@ -974,7 +1098,9 @@ Order Type: ${selectedOrderType}`;
 
             message += `
 
-Delivery Address: ${address}
+DELIVERY DETAILS
+
+Address: ${address}
 Area: ${area}`;
 
         }
@@ -989,38 +1115,93 @@ ORDER DETAILS`;
 
 ${index + 1}. ${item.name}
 Quantity: ${item.quantity}
-Price: ${formatPrice(item.price)}
+Unit Price: ${formatPrice(item.price)}
 Subtotal: ${formatPrice(item.price * item.quantity)}`;
 
         });
 
         message += `
 
-TOTAL: ${formatPrice(getCartTotal())}`;
+TOTAL ITEMS: ${getCartCount()}
+
+ORDER TOTAL: ${formatPrice(getCartTotal())}`;
 
         if (note) {
 
             message += `
 
-Additional Note: ${note}`;
+ADDITIONAL NOTE:
+${note}`;
 
         }
 
         message += `
 
-Please confirm my order. Thank you!`;
+Please confirm my order and let me know the next steps.
+
+Thank you!`;
+
+        return message;
+
+    }
+
+    // =====================================================
+    // 22. SEND ORDER TO WHATSAPP
+    // =====================================================
+
+    function sendOrderToWhatsApp(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+
+            showNotification("Your cart is empty.");
+
+            return;
+
+        }
+
+        if (!checkoutForm || !checkoutForm.reportValidity()) {
+
+            return;
+
+        }
+
+        if (!validateCustomerDetails()) {
+
+            return;
+
+        }
+
+        const whatsappNumber = getWhatsAppNumber();
+
+        if (!whatsappNumber) {
+
+            showNotification(
+                "Please add the restaurant WhatsApp number to your HTML."
+            );
+
+            return;
+
+        }
+
+        const message = createOrderMessage();
 
         const whatsappURL =
             `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
+        // Open WhatsApp without clearing the cart.
         window.open(
             whatsappURL,
             "_blank",
             "noopener,noreferrer"
         );
 
-        // Keep the customer's cart until the order is confirmed.
         closeCheckout();
+
+        showNotification(
+            "Your order message is ready in WhatsApp."
+        );
 
     }
 
@@ -1033,9 +1214,9 @@ Please confirm my order. Thank you!`;
 
     }
 
-    // ==========================================
-    // 21. AUTOMATIC COPYRIGHT YEAR
-    // ==========================================
+    // =====================================================
+    // 23. COPYRIGHT YEAR
+    // =====================================================
 
     if (currentYear) {
 
@@ -1043,37 +1224,23 @@ Please confirm my order. Thank you!`;
 
     }
 
-    // ==========================================
-    // 22. ESCAPE KEY
-    // ==========================================
+    // =====================================================
+    // 24. ESCAPE KEY
+    // =====================================================
 
     document.addEventListener("keydown", event => {
 
-        if (event.key === "Escape") {
+        if (event.key !== "Escape") return;
 
-            closeCart();
-
-            closeCheckout();
-
-            if (navLinks) {
-
-                navLinks.classList.remove("active");
-
-            }
-
-            if (menuToggle) {
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            }
-
-        }
+        closeCart();
+        closeCheckout();
+        closeMobileNavigation();
 
     });
 
-    // ==========================================
-    // 23. INITIALISE WEBSITE
-    // ==========================================
+    // =====================================================
+    // 25. INITIALISE WEBSITE
+    // =====================================================
 
     loadCart();
 
