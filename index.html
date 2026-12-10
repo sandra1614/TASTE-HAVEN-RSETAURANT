@@ -1,1783 +1,1137 @@
 
-/* =========================================================
-   TASTE HAVEN
-   Modern Premium Nigerian Restaurant
-   Forest Green | Warm Ivory | Champagne
-========================================================= */
-
-/* 1. DESIGN SYSTEM */
-
-:root {
-    --primary: #173D32;
-    --primary-dark: #102D25;
-    --primary-light: #285747;
-
-    --gold: #C69A55;
-    --gold-light: #E2C38D;
-
-    --white: #FFFFFF;
-    --ivory: #F8F6F0;
-    --cream: #F0ECE3;
-
-    --text: #292D29;
-    --muted: #777C75;
-    --border: #E8E5DC;
-
-    --shadow: 0 8px 28px rgba(20, 45, 34, 0.07);
-    --shadow-hover: 0 15px 35px rgba(20, 45, 34, 0.12);
-
-    --radius: 14px;
-    --transition: 0.3s ease;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-body {
-    font-family: "DM Sans", sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.65;
-    overflow-x: hidden;
-}
-
-body,
-button,
-input,
-textarea,
-select {
-    font-family: "DM Sans", sans-serif;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    cursor: pointer;
-}
-
-button,
-input,
-textarea,
-select {
-    font-size: inherit;
-}
-
-.container {
-    width: min(1160px, 92%);
-    margin: 0 auto;
-}
-
-section {
-    padding: 85px 0;
-}
-
-section[id] {
-    scroll-margin-top: 95px;
-}
-
-/* 2. ANNOUNCEMENT BAR */
-
-.announcement-bar {
-    background: var(--primary-dark);
-    color: var(--white);
-    text-align: center;
-    padding: 8px 15px;
-    font-size: 11px;
-    letter-spacing: 0.6px;
-}
-
-.announcement-bar p {
-    margin: 0;
-}
-
-/* 3. HEADER */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-}
-
-.header-container {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.logo strong {
-    color: var(--gold);
-}
-
-.logo-icon {
-    width: 39px;
-    height: 39px;
-    display: grid;
-    place-items: center;
-    background: var(--primary);
-    color: var(--gold-light);
-    border-radius: 50%;
-    font-size: 16px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 23px;
-}
-
-.nav-links a {
-    color: #424941;
-    font-size: 12px;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-.cart-button {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 11px 17px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--primary);
-    color: var(--white);
-    font-size: 12px;
-    font-weight: 700;
-    transition: var(--transition);
-}
-
-.cart-button:hover {
-    background: var(--primary-light);
-}
-
-.cart-badge {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    min-width: 19px;
-    height: 19px;
-    display: grid;
-    place-items: center;
-    padding: 0 4px;
-    border-radius: 50%;
-    background: var(--gold);
-    color: var(--primary-dark);
-    font-size: 10px;
-    font-weight: 800;
-}
-
-.menu-toggle {
-    display: none;
-    width: 40px;
-    height: 40px;
-    border: 0;
-    border-radius: 7px;
-    background: var(--ivory);
-    color: var(--primary);
-    font-size: 18px;
-}
-
-/* 4. SHARED SECTION HEADINGS */
-
-.section-heading {
-    max-width: 650px;
-    margin: 0 auto 42px;
-    text-align: center;
-}
-
-.section-tag {
-    display: inline-block;
-    margin-bottom: 12px;
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.section-heading h2,
-.specials-content h2,
-.about-content h2,
-.contact-content h2 {
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(29px, 4vw, 42px);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 14px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* 5. BUTTONS */
-
-.primary-button,
-.secondary-button {
-    min-height: 45px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 12px 21px;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    transition: var(--transition);
-}
-
-.primary-button {
-    border: 1px solid var(--primary);
-    background: var(--primary);
-    color: var(--white);
-}
-
-.primary-button:hover {
-    border-color: var(--primary-light);
-    background: var(--primary-light);
-    transform: translateY(-2px);
-}
-
-.secondary-button {
-    border: 1px solid var(--border);
-    background: var(--white);
-    color: var(--primary);
-}
-
-.secondary-button:hover {
-    border-color: var(--primary);
-    background: var(--ivory);
-}
-
-.hero-buttons {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-/* 6. HERO SECTION */
-
-.hero-section {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 80% 20%, rgba(198,154,85,0.12), transparent 35%),
-        var(--ivory);
-    padding: 65px 0;
-}
-
-.hero-container {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.hero-content {
-    max-width: 570px;
-}
-
-.hero-content .section-tag {
-    color: var(--gold);
-}
-
-.hero-content h1 {
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(43px, 5.3vw, 65px);
-    line-height: 1.13;
-    margin-bottom: 22px;
-}
-
-.hero-content h1 span {
-    display: block;
-    color: var(--gold);
-}
-
-.hero-content p {
-    max-width: 510px;
-    margin-bottom: 27px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.hero-image {
-    position: relative;
-    width: 100%;
-    max-width: 470px;
-    height: 390px;
-    justify-self: end;
-    overflow: hidden;
-    border-radius: 150px 12px 12px 12px;
-    background: var(--cream);
-    box-shadow: var(--shadow-hover);
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* 7. BENEFITS */
-
-.benefits-section {
-    padding: 25px 0;
-    background: var(--primary);
-}
-
-.benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.benefit-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.benefit-item > i {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.11);
-    color: var(--gold-light);
-    font-size: 16px;
-}
-
-.benefit-item h3 {
-    color: var(--white);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.benefit-item p {
-    color: rgba(255,255,255,0.65);
-    font-size: 10px;
-}
-
-/* 8. CATEGORIES */
-
-.categories-section {
-    background: var(--white);
-}
-
-.categories-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 19px;
-}
-
-.category-card {
-    position: relative;
-    height: 190px;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    padding: 20px;
-    border-radius: var(--radius);
-    background: var(--primary);
-    isolation: isolate;
-}
-
-.category-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-        to top,
-        rgba(9, 30, 22, 0.88),
-        rgba(9, 30, 22, 0.03) 80%
-    );
-}
-
-.category-card img {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.category-card:hover img {
-    transform: scale(1.07);
-}
-
-.category-card h3 {
-    color: var(--white);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-/* 9. MENU */
-
-.menu-section {
-    background: var(--ivory);
-}
-
-.menu-search {
-    position: relative;
-    width: min(480px, 100%);
-    margin: 0 auto 25px;
-}
-
-.menu-search > i {
-    position: absolute;
-    top: 50%;
-    left: 16px;
-    color: var(--muted);
-    transform: translateY(-50%);
-    font-size: 13px;
-}
-
-.menu-search input {
-    width: 100%;
-    height: 47px;
-    padding: 0 16px 0 43px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    outline: none;
-    background: var(--white);
-    color: var(--text);
-    font-size: 12px;
-    transition: var(--transition);
-}
-
-.menu-search input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(23,61,50,0.07);
-}
-
-.menu-filters {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 32px;
-}
-
-.filter-btn {
-    padding: 9px 16px;
-    border: 1px solid var(--border);
-    border-radius: 30px;
-    background: var(--white);
-    color: #535950;
-    font-size: 11px;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: var(--white);
-}
-
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.menu-card {
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: var(--white);
-    box-shadow: 0 3px 13px rgba(20,45,34,0.035);
-    transition: var(--transition);
-}
-
-.menu-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-}
-
-.menu-image {
-    height: 175px;
-    overflow: hidden;
-    background: var(--cream);
-}
-
-.menu-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.menu-card:hover .menu-image img {
-    transform: scale(1.05);
-}
-
-.menu-card-content {
-    padding: 16px;
-}
-
-.food-category {
-    display: inline-block;
-    margin-bottom: 7px;
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-}
-
-.menu-card-content h3 {
-    min-height: 42px;
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 16px;
-    line-height: 1.35;
-}
-
-.menu-card-content > p {
-    min-height: 40px;
-    margin: 8px 0 13px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.65;
-}
-
-.menu-card-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-}
-
-.food-price {
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.add-to-cart-btn {
-    flex-shrink: 0;
-    padding: 9px 12px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--primary);
-    color: var(--white);
-    font-size: 10px;
-    font-weight: 700;
-    transition: var(--transition);
-}
-
-.add-to-cart-btn:hover {
-    background: var(--gold);
-    color: var(--primary-dark);
-}
-
-.price-request-button {
-    min-height: 34px;
-    padding: 7px 10px;
-    border-color: var(--border);
-    font-size: 10px;
-    white-space: nowrap;
-}
-
-.menu-empty-state {
-    padding: 45px 15px;
-    text-align: center;
-    color: var(--muted);
-}
-
-.menu-empty-state > i {
-    margin-bottom: 12px;
-    color: var(--gold);
-    font-size: 28px;
-}
-
-.menu-empty-state h3 {
-    margin-bottom: 5px;
-    color: var(--primary);
-}
-
-/* 10. SPECIALS */
-
-.specials-section {
-    padding: 75px 0;
-    background: var(--primary);
-}
-
-.specials-container {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.specials-image {
-    height: 350px;
-    overflow: hidden;
-    border: 6px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-}
-
-.specials-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.specials-content .section-tag {
-    color: var(--gold-light);
-}
-
-.specials-content h2 {
-    color: var(--white);
-    font-size: clamp(30px, 4vw, 43px);
-}
-
-.specials-content p {
-    margin-bottom: 25px;
-    color: rgba(255,255,255,0.72);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-/* 11. ABOUT */
-
-.about-section {
-    background: var(--white);
-}
-
-.about-container {
-    display: grid;
-    grid-template-columns: 1fr 0.9fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.about-content h2 {
-    margin-bottom: 20px;
-}
-
-.about-content p {
-    margin-bottom: 16px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.about-content .primary-button {
-    margin-top: 8px;
-}
-
-.about-image {
-    height: 390px;
-    overflow: hidden;
-    border-radius: 12px 100px 12px 12px;
-    background: var(--cream);
-}
-
-.about-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* 12. GALLERY */
-
-.gallery-section {
-    background: var(--ivory);
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.gallery-item {
-    height: 220px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--cream);
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s ease;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.05);
-}
-
-/* 13. REVIEWS */
-
-.reviews-section {
-    background: var(--white);
-}
-
-.reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.review-card {
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: var(--ivory);
-}
-
-.review-stars {
-    margin-bottom: 13px;
-    color: var(--gold);
-    font-size: 15px;
-    letter-spacing: 3px;
-}
-
-.review-card p {
-    min-height: 50px;
-    margin-bottom: 17px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.review-card h3 {
-    color: var(--primary);
-    font-size: 12px;
-}
-
-.reviews-disclaimer {
-    margin-top: 20px;
-    color: var(--muted);
-    text-align: center;
-    font-size: 11px;
-}
-
-/* 14. FAQ */
-
-.faq-section {
-    background: var(--ivory);
-}
-
-.faq-list {
-    width: min(760px, 100%);
-    margin: 0 auto;
-}
-
-.faq-item {
-    margin-bottom: 11px;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--white);
-}
-
-.faq-item summary {
-    position: relative;
-    padding: 17px 48px 17px 19px;
-    color: var(--primary);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-}
-
-.faq-item summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq-item summary::after {
-    content: "+";
-    position: absolute;
-    top: 50%;
-    right: 19px;
-    color: var(--gold);
-    font-size: 21px;
-    font-weight: 400;
-    transform: translateY(-50%);
-}
-
-.faq-item[open] summary::after {
-    content: "−";
-}
-
-.faq-item p {
-    padding: 0 19px 17px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* 15. CONTACT */
-
-.contact-section {
-    padding: 75px 0;
-    background:
-        linear-gradient(rgba(16,45,37,0.94), rgba(16,45,37,0.94)),
-        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80")
-        center/cover no-repeat;
-}
-
-.contact-container {
-    text-align: center;
-}
-
-.contact-content {
-    max-width: 650px;
-    margin: auto;
-}
-
-.contact-content .section-tag {
-    color: var(--gold-light);
-}
-
-.contact-content h2 {
-    color: var(--white);
-}
-
-.contact-content p {
-    margin: 0 auto 25px;
-    color: rgba(255,255,255,0.75);
-    font-size: 14px;
-}
-
-.contact-content .primary-button {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--primary-dark);
-}
-
-.contact-content .primary-button:hover {
-    background: var(--gold-light);
-}
-
-/* 16. FOOTER */
-
-.site-footer {
-    padding: 60px 0 20px;
-    background: #102820;
-    color: var(--white);
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 35px;
-    margin-bottom: 40px;
-}
-
-.footer-brand .logo {
-    margin-bottom: 17px;
-    color: var(--white);
-}
-
-.footer-brand .logo-icon {
-    background: rgba(255,255,255,0.1);
-}
-
-.footer-brand p {
-    max-width: 280px;
-    color: rgba(255,255,255,0.65);
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-.footer-links h3,
-.footer-contact h3 {
-    margin-bottom: 17px;
-    color: var(--gold-light);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 17px;
-}
-
-.footer-links a,
-.footer-contact a {
-    display: block;
-    margin-bottom: 10px;
-    color: rgba(255,255,255,0.7);
-    font-size: 12px;
-    transition: var(--transition);
-}
-
-.footer-links a:hover,
-.footer-contact a:hover {
-    color: var(--gold-light);
-}
-
-.footer-contact p {
-    margin-bottom: 10px;
-    color: rgba(255,255,255,0.7);
-    font-size: 12px;
-}
-
-.footer-contact i {
-    width: 20px;
-    color: var(--gold-light);
-}
-
-.footer-bottom {
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.5);
-    text-align: center;
-    font-size: 11px;
-}
-
-/* 17. FLOATING WHATSAPP */
-
-.floating-whatsapp {
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 1100;
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #20B968;
-    color: var(--white);
-    font-size: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.18);
-    transition: var(--transition);
-}
-
-.floating-whatsapp:hover {
-    transform: translateY(-4px);
-}
-
-/* 18. CART OVERLAY */
-
-.cart-overlay,
-.checkout-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    display: flex;
-    background: rgba(12, 27, 20, 0.58);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.cart-overlay {
-    justify-content: flex-end;
-}
-
-.cart-overlay.active,
-.checkout-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cart-drawer {
-    width: min(430px, 100%);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    box-shadow: -10px 0 35px rgba(0,0,0,0.13);
-    transform: translateX(100%);
-    transition: transform 0.35s ease;
-}
-
-.cart-overlay.active .cart-drawer {
-    transform: translateX(0);
-}
-
-.cart-header {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 23px;
-    border-bottom: 1px solid var(--border);
-}
-
-.cart-header h2 {
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 22px;
-}
-
-#closeCartButton,
-#closeCheckoutButton {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: var(--ivory);
-    color: var(--primary);
-    font-size: 16px;
-}
-
-.cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.cart-item {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.cart-item img {
-    width: 65px;
-    height: 65px;
-    flex-shrink: 0;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.cart-item h4 {
-    color: var(--primary);
-    font-size: 13px;
-}
-
-.cart-item p {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.cart-footer {
-    padding: 20px;
-    border-top: 1px solid var(--border);
-    background: var(--ivory);
-}
-
-.cart-subtotal {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 17px;
-    color: var(--primary);
-    font-size: 14px;
-}
-
-.cart-subtotal strong {
-    font-size: 17px;
-}
-
-.cart-footer .primary-button {
-    width: 100%;
-    border: 0;
-}
-
-.cart-footer .secondary-button,
-.clear-cart-button {
-    width: 100%;
-    margin-top: 9px;
-}
-
-.clear-cart-button {
-    padding: 8px;
-    border: 0;
-    background: transparent;
-    color: #B34C43;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-/* 19. CHECKOUT */
-
-.checkout-overlay {
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow-y: auto;
-}
-
-.checkout-modal {
-    width: min(540px, 100%);
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 25px;
-    border-radius: 14px;
-    background: var(--white);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(15px);
-    transition: transform 0.3s ease;
-}
-
-.checkout-overlay.active .checkout-modal {
-    transform: translateY(0);
-}
-
-.checkout-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.checkout-header h2 {
-    color: var(--primary);
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 23px;
-}
-
-#checkoutForm {
-    display: grid;
-    gap: 14px;
-}
-
-.form-group {
-    display: grid;
-    gap: 6px;
-}
-
-.form-group label {
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-    width: 100%;
-    min-height: 44px;
-    padding: 11px 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    outline: none;
-    background: var(--ivory);
-    color: var(--text);
-    font-size: 12px;
-}
-
-.form-group textarea {
-    min-height: 75px;
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: var(--primary);
-}
-
-.checkout-order-summary {
-    margin-top: 5px;
-    padding: 16px;
-    border-radius: 8px;
-    background: var(--ivory);
-}
-
-.checkout-order-summary h3 {
-    margin-bottom: 12px;
-    color: var(--primary);
-    font-size: 13px;
-}
-
-#checkoutItems {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.checkout-total {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 13px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    color: var(--primary);
-    font-size: 14px;
-    font-weight: 800;
-}
-
-#checkoutButton {
-    width: 100%;
-    border: 0;
-    margin-top: 5px;
-}
-
-/* 20. MOBILE CART BAR */
-
-.mobile-cart-button {
-    display: none;
-}
-
-/* =========================================================
-   21. TABLET RESPONSIVENESS
-========================================================= */
-
-@media (max-width: 1050px) {
-
-    .nav-links {
-        gap: 14px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .hero-container {
-        gap: 35px;
-    }
-
-    .hero-image {
-        height: 340px;
-    }
-
-    .menu-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 22px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* =========================================================
-   22. MOBILE NAVIGATION
-========================================================= */
-
-@media (max-width: 850px) {
-
-    .header-container {
-        min-height: 68px;
-    }
-
-    .menu-toggle {
-        display: grid;
-        place-items: center;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 10px 4% 18px;
-        background: var(--white);
-        border-top: 1px solid var(--border);
-        box-shadow: var(--shadow);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links a {
-        padding: 12px 4px;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
-    }
-
-    .hero-container {
-        grid-template-columns: 1fr 0.85fr;
-        gap: 25px;
-    }
-
-    .hero-content h1 {
-        font-size: 44px;
-    }
-
-    .hero-image {
-        height: 290px;
-    }
-
-    .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .specials-container,
-    .about-container {
-        gap: 35px;
-    }
-
-    .specials-image,
-    .about-image {
-        height: 300px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* =========================================================
-   23. PHONE RESPONSIVENESS
-========================================================= */
-
-@media (max-width: 600px) {
-
-    section {
-        padding: 60px 0;
-    }
-
-    .announcement-bar {
-        font-size: 10px;
-        padding: 7px 10px;
-    }
-
-    .header-container {
-        min-height: 65px;
-        gap: 10px;
-    }
-
-    .logo {
-        gap: 7px;
-        font-size: 18px;
-    }
-
-    .logo-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
-    }
-
-    .nav-actions {
-        gap: 8px;
-    }
-
-    .cart-button {
-        padding: 10px 12px;
-        font-size: 11px;
-    }
-
-    .menu-toggle {
-        width: 36px;
-        height: 36px;
-    }
-
-    .hero-section {
-        padding: 48px 0;
-    }
-
-    .hero-container {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
-
-    .hero-content {
-        text-align: center;
-    }
-
-    .hero-content h1 {
-        font-size: clamp(39px, 10vw, 49px);
-    }
-
-    .hero-content p {
-        margin-left: auto;
-        margin-right: auto;
-        font-size: 13px;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-image {
-        width: 100%;
-        max-width: 380px;
-        height: 250px;
-        justify-self: center;
-        border-radius: 90px 10px 10px 10px;
-    }
-
-    .benefits-section {
-        padding: 22px 0;
-    }
-
-    .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px 12px;
-    }
-
-    .benefit-item {
-        gap: 9px;
-    }
-
-    .benefit-item > i {
-        width: 35px;
-        height: 35px;
-        font-size: 14px;
-    }
-
-    .benefit-item h3 {
-        font-size: 10px;
-    }
-
-    .benefit-item p {
-        font-size: 9px;
-    }
-
-    .section-heading {
-        margin-bottom: 30px;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .section-heading p {
-        font-size: 12px;
-    }
-
-    .categories-grid {
-        gap: 11px;
-    }
-
-    .category-card {
-        height: 135px;
-        padding: 13px;
-    }
-
-    .category-card h3 {
-        font-size: 16px;
-    }
-
-    .menu-search {
-        margin-bottom: 18px;
-    }
-
-    .menu-filters {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding: 3px 0 10px;
-        margin-bottom: 22px;
-        scrollbar-width: thin;
-    }
-
-    .filter-btn {
-        flex-shrink: 0;
-        padding: 9px 13px;
-        font-size: 10px;
-    }
-
-    .menu-grid {
-        gap: 12px;
-    }
-
-    .menu-image {
-        height: 125px;
-    }
-
-    .menu-card-content {
-        padding: 11px;
-    }
-
-    .food-category {
-        font-size: 8px;
-    }
-
-    .menu-card-content h3 {
-        min-height: 38px;
-        font-size: 13px;
-    }
-
-    .menu-card-content > p {
-        min-height: 43px;
-        font-size: 10px;
-    }
-
-    .menu-card-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .food-price {
-        font-size: 12px;
-    }
-
-    .add-to-cart-btn,
-    .price-request-button {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-    }
-
-    .specials-container,
-    .about-container {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .specials-image,
-    .about-image {
-        height: 250px;
-    }
-
-    .specials-content h2,
-    .about-content h2 {
-        font-size: 31px;
-    }
-
-    .specials-content p,
-    .about-content p {
-        font-size: 12px;
-    }
-
-    .gallery-grid {
-        gap: 10px;
-    }
-
-    .gallery-item {
-        height: 145px;
-    }
-
-    .reviews-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .review-card {
-        padding: 19px;
-    }
-
-    .review-card p {
-        min-height: auto;
-    }
-
-    .faq-item summary {
-        padding: 15px 42px 15px 15px;
-        font-size: 12px;
-    }
-
-    .faq-item p {
-        padding: 0 15px 15px;
-        font-size: 11px;
-    }
-
-    .contact-section {
-        padding: 60px 0;
-    }
-
-    .contact-content h2 {
-        font-size: 30px;
-    }
-
-    .contact-content p {
-        font-size: 12px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px 18px;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
-    }
-
-    .footer-brand p {
-        max-width: 100%;
-    }
-
-    .site-footer {
-        padding: 45px 0 75px;
-    }
-
-    /* Mobile cart bar only appears on phones */
-
-    .mobile-cart-button {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 1500;
-        min-height: 57px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 17px;
-        border: 0;
-        background: var(--primary);
-        color: var(--white);
-        font-size: 12px;
-        box-shadow: 0 -5px 20px rgba(0,0,0,0.12);
-    }
-
-    .mobile-cart-button span {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-    }
-
-    .mobile-cart-button strong {
-        color: var(--gold-light);
-        font-size: 13px;
-    }
-
-    body {
-        padding-bottom: 57px;
-    }
-
-    .floating-whatsapp {
-        right: 15px;
-        bottom: 75px;
-        width: 46px;
-        height: 46px;
-        font-size: 22px;
-    }
-}
-
-/* =========================================================
-   24. SMALL PHONES
-========================================================= */
-
-@media (max-width: 380px) {
-
-    .container {
-        width: 94%;
-    }
-
-    .logo {
-        font-size: 16px;
-    }
-
-    .cart-button {
-        padding: 9px 10px;
-    }
-
-    .hero-content h1 {
-        font-size: 37px;
-    }
-
-    .primary-button,
-    .secondary-button {
-        padding: 11px 14px;
-        font-size: 11px;
-    }
-
-    .menu-grid {
-        gap: 9px;
-    }
-
-    .menu-card-content {
-        padding: 9px;
-    }
-
-    .menu-image {
-        height: 110px;
-    }
-
-    .menu-card-content h3 {
-        font-size: 12px;
-    }
-
-    .food-price {
-        font-size: 11px;
-    }
-
-    .footer-grid {
-        gap: 20px 12px;
-    }
-}
-
-/* =========================================================
-   25. ACCESSIBILITY AND MOTION
-========================================================= */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible,
-summary:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Welcome to Taste Haven. Enjoy freshly prepared Nigerian meals, delicious drinks and quality dining. Explore our menu and order online.">
+    <meta name="theme-color" content="#173D32">
+
+    <title>Taste Haven | Delicious Food, Beautiful Moments</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>GOOD FOOD. GREAT MOMENTS. WELCOME TO TASTE HAVEN.</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                </span>
+                <span>TASTE <strong>HAVEN</strong></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#menu">Our Menu</a>
+                <a href="#specials">Specials</a>
+                <a href="#about">About Us</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="cart-button" id="openCartButton" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>My Cart</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="home">
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="section-tag">WELCOME TO TASTE HAVEN</span>
+
+                    <h1>
+                        Good Food.
+                        Great Moments.
+                        <span>Always.</span>
+                    </h1>
+
+                    <p>
+                        Experience the rich taste of freshly prepared meals,
+                        delicious Nigerian favourites and refreshing drinks.
+                        Every meal is made to bring people together.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#menu" class="primary-button">
+                            Explore Our Menu
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#about" class="secondary-button">
+                            Discover Our Story
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+                    <img
+                        src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883"
+                        alt="Freshly prepared Nigerian jollof rice"
+                        fetchpriority="high"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits-section">
+            <div class="container benefits-grid">
+
+                <div class="benefit-item">
+                    <i class="fa-solid fa-utensils"></i>
+                    <div>
+                        <h3>Freshly Prepared</h3>
+                        <p>Made with care and quality ingredients.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fa-solid fa-heart"></i>
+                    <div>
+                        <h3>Made With Love</h3>
+                        <p>Food that brings people together.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <div>
+                        <h3>Easy Ordering</h3>
+                        <p>Convenient online ordering.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fa-solid fa-star"></i>
+                    <div>
+                        <h3>Quality Experience</h3>
+                        <p>Good food and welcoming service.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FOOD CATEGORIES -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">EXPLORE OUR SELECTION</span>
+                    <h2>Something Delicious for Everyone</h2>
+                    <p>
+                        Discover our selection of meals, Nigerian favourites
+                        and refreshing drinks.
+                    </p>
+                </div>
+
+                <div class="categories-grid">
+
+                    <a href="#menu" class="category-card" data-category-link="rice">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof rice">
+                        <h3>Rice Dishes</h3>
+                    </a>
+
+                    <a href="#menu" class="category-card" data-category-link="swallow">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Nigerian swallow and soup">
+                        <h3>Swallow & Soup</h3>
+                    </a>
+
+                    <a href="#menu" class="category-card" data-category-link="breakfast">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2898" alt="Bread and egg">
+                        <h3>Breakfast</h3>
+                    </a>
+
+                    <a href="#menu" class="category-card" data-category-link="drinks">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Refreshing drinks">
+                        <h3>Drinks</h3>
+                    </a>
+
+                    <a href="#menu" class="category-card" data-category-link="special">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese rice and chicken">
+                        <h3>Special Meals</h3>
+                    </a>
+
+                    <a href="#menu" class="category-card" data-category-link="desserts">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes">
+                        <h3>Cakes & Desserts</h3>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MENU SECTION -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">MADE FRESH FOR YOU</span>
+                    <h2>Explore Our Menu</h2>
+                    <p>
+                        Discover your favourites and add them to your cart.
+                        Great taste is just an order away.
+                    </p>
+                </div>
+
+                <!-- MENU SEARCH -->
+                <div class="menu-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        id="menuSearch"
+                        placeholder="Search for your favourite meal..."
+                        aria-label="Search menu"
+                    >
+                </div>
+
+                <!-- MENU FILTERS -->
+                <div class="menu-filters" id="menuFilters">
+                    <button class="filter-btn active" type="button" data-filter="all">All Items</button>
+                    <button class="filter-btn" type="button" data-filter="rice">Rice Dishes</button>
+                    <button class="filter-btn" type="button" data-filter="swallow">Swallow & Soup</button>
+                    <button class="filter-btn" type="button" data-filter="breakfast">Breakfast</button>
+                    <button class="filter-btn" type="button" data-filter="drinks">Drinks</button>
+                    <button class="filter-btn" type="button" data-filter="special">Special Meals</button>
+                    <button class="filter-btn" type="button" data-filter="desserts">Cakes & Desserts</button>
+                </div>
+
+
+                <!-- FOOD ITEMS -->
+                <div class="menu-grid" id="menuGrid">
+
+
+                    <!-- 1. BEANS AND PLANTAIN -->
+                    <article class="menu-card" data-category="breakfast">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and plantain" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Nigerian Favourite</span>
+                            <h3>Beans and Plantain</h3>
+                            <p>Delicious beans served with sweet fried plantain.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦3,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 2. INDOMIE AND EGG -->
+                    <article class="menu-card" data-category="breakfast">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2887" alt="Indomie and egg" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Quick Meal</span>
+                            <h3>Indomie and Egg</h3>
+                            <p>Tasty noodles served with freshly prepared egg.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦3,000</span>
+                                <button class="add-to-cart-btn" type="button" data-price="3000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 3. FRIED RICE AND EGG -->
+                    <article class="menu-card" data-category="rice">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2884" alt="Fried rice and egg" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Rice Dishes</span>
+                            <h3>Fried Rice and Egg</h3>
+                            <p>Flavourful fried rice served with egg.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦4,000</span>
+                                <button class="add-to-cart-btn" type="button" data-price="4000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 4. SPAGHETTI -->
+                    <article class="menu-card" data-category="rice">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2886" alt="Spaghetti" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Pasta</span>
+                            <h3>Spaghetti</h3>
+                            <p>Deliciously prepared spaghetti with rich flavour.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦3,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 5. POUNDED YAM AND STEW -->
+                    <article class="menu-card" data-category="swallow">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded yam and stew" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Traditional Meal</span>
+                            <h3>Pounded Yam and Stew</h3>
+                            <p>Soft pounded yam served with delicious Nigerian stew.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦5,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="5500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 6. JOLLOF RICE -->
+                    <article class="menu-card" data-category="rice">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Nigerian jollof rice" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Customer Favourite</span>
+                            <h3>Jollof Rice</h3>
+                            <p>Rich, tasty Nigerian jollof rice prepared with flavourful spices.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦3,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 7. AMALA AND STEW -->
+                    <article class="menu-card" data-category="swallow">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2882" alt="Amala and stew" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Traditional Meal</span>
+                            <h3>Amala and Stew</h3>
+                            <p>A traditional Nigerian favourite served with rich stew.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦4,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 8. CAN TROPHY -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2892" alt="Trophy drink" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Drinks</span>
+                            <h3>Can Trophy</h3>
+                            <p>Available in different options and sizes.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦2,000 – ₦6,500</span>
+                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 9. GLENFIDDICH -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2890" alt="Glenfiddich" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Premium Drinks</span>
+                            <h3>Glenfiddich</h3>
+                            <p>Premium selection. Prices vary by bottle size.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦80,000 – ₦280,000</span>
+                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 10. HENNESSY -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2888" alt="Hennessy" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Premium Drinks</span>
+                            <h3>Hennessy</h3>
+                            <p>Premium selection. Prices vary by bottle size.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦120,000 – ₦300,000</span>
+                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 11. SOFT DRINKS -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Soft drinks" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Refreshing Drinks</span>
+                            <h3>Soft Drinks</h3>
+                            <p>Refreshing drinks to complement your meal.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦1,000</span>
+                                <button class="add-to-cart-btn" type="button" data-price="1000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 12. OTHER ALCOHOLIC DRINKS -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2895" alt="Other drinks" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Drinks</span>
+                            <h3>Other Alcoholic Drinks</h3>
+                            <p>Ask us about the available selections and sizes.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦25,000 – ₦100,000</span>
+                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 13. YOGHURTS -->
+                    <article class="menu-card" data-category="drinks">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2896" alt="Yoghurts" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Refreshing Drinks</span>
+                            <h3>Yoghurts</h3>
+                            <p>Enjoy a refreshing yoghurt drink.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦2,000</span>
+                                <button class="add-to-cart-btn" type="button" data-price="2000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 14. YAM AND EGG -->
+                    <article class="menu-card" data-category="breakfast">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2897" alt="Yam and egg" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Breakfast</span>
+                            <h3>Yam and Egg</h3>
+                            <p>Yam served with freshly prepared egg sauce.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦3,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 15. BREAD AND EGG -->
+                    <article class="menu-card" data-category="breakfast">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2898" alt="Bread and egg" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Breakfast</span>
+                            <h3>Bread and Egg</h3>
+                            <p>A simple and satisfying breakfast combination.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦2,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="2500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 16. EBA AND EGUSI -->
+                    <article class="menu-card" data-category="swallow">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2899" alt="Eba and egusi soup" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Traditional Meal</span>
+                            <h3>Eba and Egusi Soup</h3>
+                            <p>Traditional eba served with delicious egusi soup.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦4,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 17. SEMO AND EGUSI -->
+                    <article class="menu-card" data-category="swallow">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2900" alt="Semo and egusi soup" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Traditional Meal</span>
+                            <h3>Semo and Egusi Soup</h3>
+                            <p>Soft semo served with rich egusi soup.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦4,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 18. AMALA AND EFO RIRO -->
+                    <article class="menu-card" data-category="swallow">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and efo riro" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Traditional Meal</span>
+                            <h3>Amala and Efo Riro</h3>
+                            <p>Amala served with richly prepared efo riro.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦5,000</span>
+                                <button class="add-to-cart-btn" type="button" data-price="5000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 19. CHINESE RICE AND CHICKEN -->
+                    <article class="menu-card" data-category="special">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese rice and chicken" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Special Selection</span>
+                            <h3>Chinese Rice and Chicken</h3>
+                            <p>Flavourful rice served with delicious chicken.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">₦6,500</span>
+                                <button class="add-to-cart-btn" type="button" data-price="6500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- 20. CAKES -->
+                    <article class="menu-card" data-category="desserts">
+                        <div class="menu-image">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes" loading="lazy">
+                        </div>
+                        <div class="menu-card-content">
+                            <span class="food-category">Cakes & Desserts</span>
+                            <h3>Cakes</h3>
+                            <p>Ask about available cakes and pricing.</p>
+                            <div class="menu-card-bottom">
+                                <span class="food-price">Price on Request</span>
+                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="menu-empty-state" id="menuEmptyState" hidden>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>No meals found</h3>
+                    <p>Try another search or choose a different category.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SPECIALS SECTION -->
+        <section class="specials-section" id="specials">
+            <div class="container specials-container">
+
+                <div class="specials-image">
+                    <img
+                        src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902"
+                        alt="Taste Haven Chinese rice and chicken"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="specials-content">
+                    <span class="section-tag">A TASTE WORTH SHARING</span>
+
+                    <h2>Make Every Meal a Special Moment</h2>
+
+                    <p>
+                        From traditional Nigerian favourites to delicious
+                        special meals, Taste Haven brings you satisfying
+                        food prepared with care. Explore our menu and find
+                        something you will love.
+                    </p>
+
+                    <a href="#menu" class="primary-button">
+                        View Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="container about-container">
+
+                <div class="about-content">
+                    <span class="section-tag">OUR STORY</span>
+
+                    <h2>Good Food Brings People Together</h2>
+
+                    <p>
+                        At Taste Haven, we believe that a good meal is more
+                        than just food. It is an opportunity to relax, share
+                        memorable moments and enjoy something delicious.
+                    </p>
+
+                    <p>
+                        Our menu brings together Nigerian favourites,
+                        satisfying everyday meals and refreshing drinks.
+                        We aim to make every visit and every order a
+                        pleasant experience.
+                    </p>
+
+                    <a href="#menu" class="primary-button">
+                        Discover Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="about-image">
+                    <img
+                        src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885"
+                        alt="Traditional Nigerian meal"
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- GALLERY -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">A FEAST FOR THE EYES</span>
+                    <h2>From Our Kitchen</h2>
+                    <p>A glimpse of the meals and flavours waiting for you.</p>
+                </div>
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof rice" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2884" alt="Fried rice and egg" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded yam and stew" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and plantain" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and efo riro" loading="lazy">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese rice and chicken" loading="lazy">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- REVIEWS -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">YOUR EXPERIENCE MATTERS</span>
+                    <h2>What Our Customers Say</h2>
+                    <p>We look forward to making every meal a memorable one.</p>
+                </div>
+
+                <div class="reviews-grid">
+
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="Five stars">
+                            ★★★★★
+                        </div>
+                        <p>
+                            Great food makes every moment better.
+                            We look forward to welcoming you to Taste Haven.
+                        </p>
+                        <h3>Customer Experience</h3>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="Five stars">
+                            ★★★★★
+                        </div>
+                        <p>
+                            Discover delicious meals and enjoy the
+                            convenience of ordering your favourites.
+                        </p>
+                        <h3>Food & Convenience</h3>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="Five stars">
+                            ★★★★★
+                        </div>
+                        <p>
+                            Every meal is an opportunity to enjoy good food
+                            and create wonderful memories.
+                        </p>
+                        <h3>Our Promise</h3>
+                    </article>
+
+                </div>
+
+                <p class="reviews-disclaimer">
+                    These are introductory brand statements, not verified customer testimonials.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">NEED TO KNOW?</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Some helpful information before placing your order.</p>
+                </div>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>How can I place an order?</summary>
+                        <p>
+                            Browse our menu, add available meals to your cart
+                            and proceed to checkout to submit your order.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I order more than one meal?</summary>
+                        <p>
+                            Yes. You can add different meals to your cart
+                            and adjust quantities before checkout.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Are all menu prices fixed?</summary>
+                        <p>
+                            Some items have prices that depend on size or
+                            selection. Please contact us to confirm those prices.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I ask about an item before ordering?</summary>
+                        <p>
+                            Yes. Contact Taste Haven for questions about
+                            menu availability, prices and orders.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I request delivery?</summary>
+                        <p>
+                            Delivery availability and arrangements can be
+                            confirmed with Taste Haven when placing your order.
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="contact-section" id="contact">
+            <div class="container contact-container">
+
+                <div class="contact-content">
+                    <span class="section-tag">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+                    <h2>Ready for Something Delicious?</h2>
+
+                    <p>
+                        Explore our menu, choose your favourites and get in
+                        touch with Taste Haven for enquiries and orders.
+                    </p>
+
+                    <a href="#menu" class="primary-button">
+                        Order From Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </span>
+                        <span>TASTE <strong>HAVEN</strong></span>
+                    </a>
+
+                    <p>
+                        Delicious meals, Nigerian favourites and refreshing
+                        drinks. Good food, great moments, always.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#menu">Our Menu</a>
+                    <a href="#about">About Us</a>
+                    <a href="#gallery">Gallery</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <a href="#specials">Specials</a>
+                    <a href="#reviews">Customer Experience</a>
+                    <a href="#faq">FAQs</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Get In Touch</h3>
+
+                    <p>
+                        <i class="fa-solid fa-utensils"></i>
+                        Taste Haven
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        Contact us for enquiries
+                    </p>
+
+                    <a href="#contact" id="contactWhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        WhatsApp Enquiries
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="currentYear"></span> Taste Haven.
+                    All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- FLOATING WHATSAPP -->
+    <a
+        href="#contact"
+        class="floating-whatsapp"
+        id="floatingWhatsApp"
+        aria-label="Contact Taste Haven"
+        title="Contact Taste Haven"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+
+    <!-- CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <aside class="cart-drawer" id="cartDrawer">
+
+            <div class="cart-header">
+                <h2>Your Shopping Cart</h2>
+
+                <button id="closeCartButton" type="button" aria-label="Close cart">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <p>Your cart is currently empty.</p>
+                    <p>Browse our menu and add your favourite meals.</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="cart-subtotal">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">₦0</strong>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="proceedCheckoutButton"
+                    type="button"
+                >
+                    Proceed to Checkout
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button
+                    class="secondary-button"
+                    id="continueShoppingButton"
+                    type="button"
+                >
+                    Continue Shopping
+                </button>
+
+                <button
+                    class="clear-cart-button"
+                    id="clearCartButton"
+                    type="button"
+                >
+                    Clear Cart
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- CHECKOUT OVERLAY -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+
+        <div class="checkout-modal">
+
+            <div class="checkout-header">
+                <h2>Complete Your Order</h2>
+
+                <button id="closeCheckoutButton" type="button" aria-label="Close checkout">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        name="customerPhone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="orderType">Order Type</label>
+                    <select id="orderType" name="orderType" required>
+                        <option value="Delivery">Delivery</option>
+                        <option value="Pickup">Pickup</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="addressGroup">
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea
+                        id="customerAddress"
+                        name="customerAddress"
+                        placeholder="Enter your delivery address"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerNote">Additional Instructions (Optional)</label>
+                    <textarea
+                        id="customerNote"
+                        name="customerNote"
+                        placeholder="Any special instructions for your order?"
+                    ></textarea>
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <div class="checkout-order-summary">
+
+                    <h3>Your Order Summary</h3>
+
+                    <div id="checkoutItems">
+                        <p>Your selected items will appear here.</p>
+                    </div>
+
+                    <div class="checkout-total">
+                        <span>Total</span>
+                        <strong id="checkoutTotal">₦0</strong>
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    id="checkoutButton"
+                    type="submit"
+                >
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Submit Order
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE CART BAR -->
+    <button class="mobile-cart-button" id="mobileCartButton" type="button">
+
+        <span>
+            <i class="fa-solid fa-bag-shopping"></i>
+            View Cart
+            <strong id="mobileCartBadge">0</strong>
+        </span>
+
+        <strong id="mobileCartTotal">₦0</strong>
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
