@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en-NG">
 
@@ -31,20 +31,22 @@
         <p>Welcome to Taste Haven — Delicious meals, unforgettable experiences.</p>
     </div>
 
+
     <!-- HEADER -->
     <header class="site-header">
         <div class="container header-container">
 
-            <a href="#home" class="logo">
-                <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+            <!-- BRAND -->
+            <a href="#home" class="logo" aria-label="Taste Haven home">
+                <span class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </span>
                 <span>TASTE <strong>HAVEN</strong></span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-                <i class="fas fa-bars"></i>
-            </button>
 
-            <nav class="nav-links" id="navLinks">
+            <!-- DESKTOP NAVIGATION -->
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
                 <a href="#home">Home</a>
                 <a href="#menu">Our Menu</a>
                 <a href="#about">Our Story</a>
@@ -54,19 +56,32 @@
                 <a href="#contact">Contact</a>
             </nav>
 
-            <button class="cart-button" id="openCartButton" aria-label="Open shopping cart">
-                <i class="fas fa-shopping-bag"></i>
-                <span>Cart</span>
-                <span class="cart-badge" id="cartBadge">0</span>
-            </button>
+
+            <!-- RIGHT SIDE ACTIONS -->
+            <div class="nav-actions">
+
+                <button class="cart-button" id="openCartButton" aria-label="Open shopping cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </div>
 
         </div>
     </header>
 
 
-    <!-- HERO SECTION -->
     <main>
 
+        <!-- HERO -->
         <section class="hero-section" id="home">
 
             <div class="container hero-container">
@@ -87,6 +102,7 @@
                     </p>
 
                     <div class="hero-buttons">
+
                         <a href="#menu" class="primary-button">
                             Explore Our Menu
                             <i class="fas fa-arrow-right"></i>
@@ -95,6 +111,7 @@
                         <a href="#about" class="secondary-button">
                             Discover Our Story
                         </a>
+
                     </div>
 
                 </div>
@@ -102,7 +119,8 @@
                 <div class="hero-image">
                     <img
                         src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883"
-                        alt="Freshly prepared Nigerian Jollof Rice">
+                        alt="Freshly prepared Nigerian Jollof Rice"
+                        fetchpriority="high">
                 </div>
 
             </div>
@@ -166,32 +184,32 @@
                 <div class="categories-grid">
 
                     <a href="#menu" class="category-card" data-category-link="rice">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof rice">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof rice" loading="lazy">
                         <h3>Rice Dishes</h3>
                     </a>
 
                     <a href="#menu" class="category-card" data-category-link="swallow">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and Efo Riro">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and Efo Riro" loading="lazy">
                         <h3>Traditional Meals</h3>
                     </a>
 
                     <a href="#menu" class="category-card" data-category-link="breakfast">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and plantain">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and plantain" loading="lazy">
                         <h3>Breakfast</h3>
                     </a>
 
                     <a href="#menu" class="category-card" data-category-link="pasta">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2886" alt="Spaghetti">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2886" alt="Spaghetti" loading="lazy">
                         <h3>Pasta & Noodles</h3>
                     </a>
 
                     <a href="#menu" class="category-card" data-category-link="drinks">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Refreshing drinks">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Refreshing drinks" loading="lazy">
                         <h3>Drinks</h3>
                     </a>
 
                     <a href="#menu" class="category-card" data-category-link="desserts">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes" loading="lazy">
                         <h3>Desserts & Cakes</h3>
                     </a>
 
@@ -218,7 +236,8 @@
                     <input
                         type="search"
                         id="foodSearch"
-                        placeholder="Search for your favourite meal or drink...">
+                        placeholder="Search for your favourite meal or drink..."
+                        aria-label="Search menu">
                 </div>
 
                 <div class="menu-filters" id="menuFilters">
@@ -241,7 +260,7 @@
                     <article class="menu-card" data-category="breakfast">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and Plantain">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and Plantain" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -251,7 +270,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Beans and Plantain" data-price="3500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -265,7 +283,7 @@
                     <article class="menu-card" data-category="breakfast">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2887" alt="Indomie and Egg">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2887" alt="Indomie and Egg" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -275,7 +293,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,000</span>
-
                                 <button class="add-to-cart-btn" data-food="Indomie and Egg" data-price="3000">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -289,7 +306,7 @@
                     <article class="menu-card" data-category="rice">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2884" alt="Fried Rice and Egg">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2884" alt="Fried Rice and Egg" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -299,7 +316,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,000</span>
-
                                 <button class="add-to-cart-btn" data-food="Fried Rice and Egg" data-price="4000">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -313,7 +329,7 @@
                     <article class="menu-card" data-category="pasta">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2886" alt="Spaghetti">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2886" alt="Spaghetti" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -323,7 +339,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Spaghetti" data-price="3500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -337,7 +352,7 @@
                     <article class="menu-card" data-category="swallow">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded Yam and Stew">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded Yam and Stew" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -347,7 +362,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦5,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Pounded Yam and Stew" data-price="5500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -361,7 +375,7 @@
                     <article class="menu-card" data-category="rice">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof Rice">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof Rice" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -371,7 +385,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Jollof Rice" data-price="3500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -385,7 +398,7 @@
                     <article class="menu-card" data-category="swallow">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2882" alt="Amala and Stew">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2882" alt="Amala and Stew" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -395,7 +408,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Amala and Stew" data-price="4500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -409,7 +421,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2892" alt="Can Trophy Drink">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2892" alt="Can Trophy Drink" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -419,7 +431,7 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦2,000–₦6,500</span>
-                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20I%20would%20like%20to%20enquire%20about%20your%20beer%20selection.">
+                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20I%20would%20like%20to%20enquire%20about%20your%20beer%20selection." target="_blank" rel="noopener">
                                     Enquire
                                 </a>
                             </div>
@@ -432,7 +444,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2890" alt="Glenfiddich">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2890" alt="Glenfiddich" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -442,7 +454,7 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦80,000–₦280,000</span>
-                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20Glenfiddich%20bottle%20options%20and%20prices.">
+                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20Glenfiddich%20bottle%20options%20and%20prices." target="_blank" rel="noopener">
                                     Select Bottle
                                 </a>
                             </div>
@@ -455,7 +467,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2888" alt="Hennessy">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2888" alt="Hennessy" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -465,7 +477,7 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦120,000–₦300,000</span>
-                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20Hennessy%20bottle%20options%20and%20prices.">
+                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20Hennessy%20bottle%20options%20and%20prices." target="_blank" rel="noopener">
                                     Select Bottle
                                 </a>
                             </div>
@@ -478,7 +490,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Soft Drinks">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2894" alt="Soft Drinks" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -488,7 +500,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦1,000</span>
-
                                 <button class="add-to-cart-btn" data-food="Soft Drinks" data-price="1000">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -502,7 +513,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2895" alt="Alcoholic Drinks">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2895" alt="Alcoholic Drinks" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -512,7 +523,7 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦25,000–₦100,000</span>
-                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20available%20alcoholic%20drinks%20and%20their%20prices.">
+                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20please%20show%20me%20your%20available%20alcoholic%20drinks%20and%20their%20prices." target="_blank" rel="noopener">
                                     Select Drink
                                 </a>
                             </div>
@@ -525,7 +536,7 @@
                     <article class="menu-card" data-category="drinks">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2896" alt="Yoghurts">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2896" alt="Yoghurts" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -535,7 +546,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦2,000</span>
-
                                 <button class="add-to-cart-btn" data-food="Yoghurts" data-price="2000">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -549,7 +559,7 @@
                     <article class="menu-card" data-category="breakfast">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2897" alt="Yam and Egg">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2897" alt="Yam and Egg" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -559,7 +569,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Yam and Egg" data-price="3500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -573,7 +582,7 @@
                     <article class="menu-card" data-category="breakfast">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2898" alt="Bread and Egg">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2898" alt="Bread and Egg" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -583,7 +592,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦2,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Bread and Egg" data-price="2500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -597,7 +605,7 @@
                     <article class="menu-card" data-category="swallow">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2899" alt="Eba and Egusi Soup">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2899" alt="Eba and Egusi Soup" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -607,7 +615,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Eba and Egusi Soup" data-price="4500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -621,7 +628,7 @@
                     <article class="menu-card" data-category="swallow">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2900" alt="Semolina and Egusi Soup">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2900" alt="Semo and Egusi Soup" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -631,7 +638,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Semo and Egusi Soup" data-price="4500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -645,7 +651,7 @@
                     <article class="menu-card" data-category="swallow">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and Efo Riro">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Amala and Efo Riro" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -655,7 +661,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦5,000</span>
-
                                 <button class="add-to-cart-btn" data-food="Amala and Efo Riro" data-price="5000">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -669,7 +674,7 @@
                     <article class="menu-card" data-category="rice">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese Rice and Chicken">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese Rice and Chicken" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -679,7 +684,6 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦6,500</span>
-
                                 <button class="add-to-cart-btn" data-food="Chinese Rice and Chicken" data-price="6500">
                                     <i class="fas fa-plus"></i> Add
                                 </button>
@@ -693,7 +697,7 @@
                     <article class="menu-card" data-category="desserts">
 
                         <div class="menu-image">
-                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes">
+                            <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes" loading="lazy">
                         </div>
 
                         <div class="menu-card-content">
@@ -703,8 +707,7 @@
 
                             <div class="menu-card-bottom">
                                 <span class="food-price">Price on Request</span>
-
-                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes%20and%20prices.">
+                                <a class="secondary-button price-request-button" href="https://wa.me/2347054161155?text=Hello%20Taste%20Haven%2C%20I%20would%20like%20to%20enquire%20about%20your%20cakes%20and%20prices." target="_blank" rel="noopener">
                                     Enquire
                                 </a>
                             </div>
@@ -712,9 +715,10 @@
 
                     </article>
 
-
                 </div>
 
+
+                <!-- EMPTY SEARCH RESULT -->
                 <div class="menu-empty-state" id="menuEmptyState" style="display:none;">
                     <i class="fas fa-search"></i>
                     <h3>No meals found</h3>
@@ -732,7 +736,7 @@
             <div class="container specials-container">
 
                 <div class="specials-image">
-                    <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Taste Haven special Jollof Rice">
+                    <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Taste Haven special Jollof Rice" loading="lazy">
                 </div>
 
                 <div class="specials-content">
@@ -788,7 +792,7 @@
                 </div>
 
                 <div class="about-image">
-                    <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Taste Haven traditional Nigerian meal">
+                    <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2901" alt="Taste Haven traditional Nigerian meal" loading="lazy">
                 </div>
 
             </div>
@@ -810,27 +814,27 @@
                 <div class="gallery-grid">
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof Rice">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2883" alt="Jollof Rice" loading="lazy">
                     </div>
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and Plantain">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2893" alt="Beans and Plantain" loading="lazy">
                     </div>
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded Yam and Stew">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2885" alt="Pounded Yam and Stew" loading="lazy">
                     </div>
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese Rice and Chicken">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2902" alt="Chinese Rice and Chicken" loading="lazy">
                     </div>
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2890" alt="Glenfiddich">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2890" alt="Glenfiddich" loading="lazy">
                     </div>
 
                     <div class="gallery-item">
-                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes">
+                        <img src="https://res.cloudinary.com/cenjxijh/image/upload/f_auto,q_auto/IMG_2903" alt="Cakes" loading="lazy">
                     </div>
 
                 </div>
@@ -937,9 +941,15 @@
                         Get in touch with us.
                     </p>
 
-                    <a href="https://wa.me/2347054161155" id="contactWhatsApp" class="primary-button" target="_blank" rel="noopener">
+                    <a href="https://wa.me/2347054161155"
+                       id="contactWhatsApp"
+                       class="primary-button"
+                       target="_blank"
+                       rel="noopener">
+
                         <i class="fab fa-whatsapp"></i>
                         Chat With Us
+
                     </a>
 
                 </div>
@@ -957,8 +967,11 @@
         <div class="container footer-grid">
 
             <div class="footer-brand">
+
                 <a href="#home" class="logo">
-                    <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+                    <span class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </span>
                     <span>TASTE <strong>HAVEN</strong></span>
                 </a>
 
@@ -966,7 +979,9 @@
                     Delicious meals, refreshing drinks and memorable
                     experiences. Welcome to Taste Haven.
                 </p>
+
             </div>
+
 
             <div class="footer-links">
                 <h3>Quick Links</h3>
@@ -977,6 +992,7 @@
                 <a href="#contact">Contact</a>
             </div>
 
+
             <div class="footer-links">
                 <h3>Explore</h3>
                 <a href="#menu">Rice Dishes</a>
@@ -986,15 +1002,28 @@
                 <a href="#menu">Cakes</a>
             </div>
 
+
             <div class="footer-contact">
                 <h3>Contact Us</h3>
-                <p><i class="fas fa-phone"></i> 07054161155</p>
-                <a href="https://wa.me/2347054161155" target="_blank" rel="noopener">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
+
+                <p>
+                    <i class="fas fa-phone"></i>
+                    07054161155
+                </p>
+
+                <a href="https://wa.me/2347054161155"
+                   target="_blank"
+                   rel="noopener">
+
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+
                 </a>
+
             </div>
 
         </div>
+
 
         <div class="footer-bottom">
             <p>&copy; <span id="currentYear">2026</span> Taste Haven. All Rights Reserved.</p>
@@ -1016,9 +1045,11 @@
                 </button>
             </div>
 
+
             <div class="cart-items" id="cartItems">
                 <p>Your cart is empty.</p>
             </div>
+
 
             <div class="cart-footer">
 
@@ -1053,25 +1084,42 @@
 
             <div class="checkout-header">
                 <h2>Complete Your Order</h2>
+
                 <button id="closeCheckoutButton" aria-label="Close checkout">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
+
             <form id="checkoutForm">
 
                 <div class="form-group">
                     <label for="customerName">Full Name</label>
-                    <input type="text" id="customerName" name="customerName" required placeholder="Enter your full name">
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        name="customerName"
+                        required
+                        placeholder="Enter your full name">
                 </div>
+
 
                 <div class="form-group">
                     <label for="customerPhone">Phone Number</label>
-                    <input type="tel" id="customerPhone" name="customerPhone" required placeholder="Enter your phone number">
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        name="customerPhone"
+                        required
+                        placeholder="Enter your phone number">
                 </div>
+
 
                 <div class="form-group">
                     <label for="orderType">Order Type</label>
+
                     <select id="orderType" name="orderType" required>
                         <option value="">Select order type</option>
                         <option value="Pickup">Pickup</option>
@@ -1079,27 +1127,45 @@
                     </select>
                 </div>
 
+
                 <div id="addressGroup">
 
                     <div class="form-group">
                         <label for="customerAddress">Delivery Address</label>
-                        <textarea id="customerAddress" name="customerAddress" placeholder="Enter your delivery address"></textarea>
+
+                        <textarea
+                            id="customerAddress"
+                            name="customerAddress"
+                            placeholder="Enter your delivery address"></textarea>
                     </div>
+
 
                     <div class="form-group">
                         <label for="customerArea">Area / Location</label>
-                        <input type="text" id="customerArea" name="customerArea" placeholder="Enter your area">
+
+                        <input
+                            type="text"
+                            id="customerArea"
+                            name="customerArea"
+                            placeholder="Enter your area">
                     </div>
 
                 </div>
 
+
                 <div class="form-group">
                     <label for="customerNote">Additional Notes</label>
-                    <textarea id="customerNote" name="customerNote" placeholder="Any special instructions?"></textarea>
+
+                    <textarea
+                        id="customerNote"
+                        name="customerNote"
+                        placeholder="Any special instructions?"></textarea>
                 </div>
+
 
                 <div class="checkout-order-summary">
                     <h3>Your Order</h3>
+
                     <div id="checkoutItems"></div>
 
                     <div class="checkout-total">
@@ -1107,6 +1173,7 @@
                         <strong id="checkoutTotal">₦0</strong>
                     </div>
                 </div>
+
 
                 <button type="submit" class="primary-button" id="checkoutButton">
                     Confirm Order
@@ -1148,14 +1215,19 @@
     </button>
 
 
+    <!-- SMALL PAGE HELPERS -->
     <script>
+
         // Automatically update the footer year.
         document.getElementById("currentYear").textContent =
             new Date().getFullYear();
 
-        // Category cards select the corresponding menu filter.
+
+        // Category cards select their corresponding menu filter.
         document.querySelectorAll("[data-category-link]").forEach(card => {
+
             card.addEventListener("click", function () {
+
                 const category = this.dataset.categoryLink;
 
                 const filterButton = document.querySelector(
@@ -1165,9 +1237,33 @@
                 if (filterButton) {
                     filterButton.click();
                 }
+
             });
+
         });
+
+
+        // Close mobile navigation after selecting a link.
+        const navigation = document.getElementById("navLinks");
+        const navigationToggle = document.getElementById("menuToggle");
+
+        if (navigation && navigationToggle) {
+
+            navigation.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navigation.classList.remove("active");
+                    navigationToggle.setAttribute("aria-expanded", "false");
+
+                });
+
+            });
+
+        }
+
     </script>
 
 </body>
 </html>
+```
