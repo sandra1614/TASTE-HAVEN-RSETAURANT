@@ -65,7 +65,6 @@
         </div>
     </header>
 
-
     <main>
 
         <!-- HERO SECTION -->
@@ -112,7 +111,6 @@
             </div>
         </section>
 
-
         <!-- BENEFITS SECTION -->
         <section class="benefits-section">
             <div class="container benefits-grid">
@@ -151,7 +149,6 @@
 
             </div>
         </section>
-
 
         <!-- FOOD CATEGORIES -->
         <section class="categories-section" id="categories">
@@ -202,7 +199,6 @@
             </div>
         </section>
 
-
         <!-- MENU SECTION -->
         <section class="menu-section" id="menu">
             <div class="container">
@@ -221,7 +217,7 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input
                         type="search"
-                        id="menuSearch"
+                        id="foodSearch"
                         placeholder="Search for your favourite meal..."
                         aria-label="Search menu"
                     >
@@ -238,10 +234,8 @@
                     <button class="filter-btn" type="button" data-filter="desserts">Cakes & Desserts</button>
                 </div>
 
-
                 <!-- FOOD ITEMS -->
                 <div class="menu-grid" id="menuGrid">
-
 
                     <!-- 1. BEANS AND PLANTAIN -->
                     <article class="menu-card" data-category="breakfast">
@@ -254,13 +248,12 @@
                             <p>Delicious beans served with sweet fried plantain.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                <button class="add-to-cart-btn" type="button" data-food="Beans and Plantain" data-price="3500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 2. INDOMIE AND EGG -->
                     <article class="menu-card" data-category="breakfast">
@@ -273,13 +266,12 @@
                             <p>Tasty noodles served with freshly prepared egg.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,000</span>
-                                <button class="add-to-cart-btn" type="button" data-price="3000">
+                                <button class="add-to-cart-btn" type="button" data-food="Indomie and Egg" data-price="3000">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 3. FRIED RICE AND EGG -->
                     <article class="menu-card" data-category="rice">
@@ -292,13 +284,12 @@
                             <p>Flavourful fried rice served with egg.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,000</span>
-                                <button class="add-to-cart-btn" type="button" data-price="4000">
+                                <button class="add-to-cart-btn" type="button" data-food="Fried Rice and Egg" data-price="4000">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 4. SPAGHETTI -->
                     <article class="menu-card" data-category="rice">
@@ -311,13 +302,12 @@
                             <p>Deliciously prepared spaghetti with rich flavour.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                <button class="add-to-cart-btn" type="button" data-food="Spaghetti" data-price="3500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 5. POUNDED YAM AND STEW -->
                     <article class="menu-card" data-category="swallow">
@@ -330,13 +320,12 @@
                             <p>Soft pounded yam served with delicious Nigerian stew.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦5,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="5500">
+                                <button class="add-to-cart-btn" type="button" data-food="Pounded Yam and Stew" data-price="5500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 6. JOLLOF RICE -->
                     <article class="menu-card" data-category="rice">
@@ -349,13 +338,12 @@
                             <p>Rich, tasty Nigerian jollof rice prepared with flavourful spices.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                <button class="add-to-cart-btn" type="button" data-food="Jollof Rice" data-price="3500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 7. AMALA AND STEW -->
                     <article class="menu-card" data-category="swallow">
@@ -368,13 +356,12 @@
                             <p>A traditional Nigerian favourite served with rich stew.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                <button class="add-to-cart-btn" type="button" data-food="Amala and Stew" data-price="4500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 8. CAN TROPHY -->
                     <article class="menu-card" data-category="drinks">
@@ -384,14 +371,15 @@
                         <div class="menu-card-content">
                             <span class="food-category">Drinks</span>
                             <h3>Can Trophy</h3>
-                            <p>Available in different options and sizes.</p>
+                            <p>Refreshing Trophy beer.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,000</span>
-                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                                <button class="add-to-cart-btn" type="button" data-food="Can Trophy" data-price="3000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 9. GLENFIDDICH -->
                     <article class="menu-card" data-category="drinks">
@@ -401,14 +389,15 @@
                         <div class="menu-card-content">
                             <span class="food-category">Premium Drinks</span>
                             <h3>Glenfiddich</h3>
-                            <p>Premium selection. Prices vary by bottle size.</p>
+                            <p>Premium selection. Price displayed per selection.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦90,000</span>
-                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                                <button class="add-to-cart-btn" type="button" data-food="Glenfiddich" data-price="90000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 10. HENNESSY -->
                     <article class="menu-card" data-category="drinks">
@@ -418,14 +407,15 @@
                         <div class="menu-card-content">
                             <span class="food-category">Premium Drinks</span>
                             <h3>Hennessy</h3>
-                            <p>Premium selection. Prices vary by bottle size.</p>
+                            <p>Premium selection. Price displayed per selection.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦180,000</span>
-                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                                <button class="add-to-cart-btn" type="button" data-food="Hennessy" data-price="180000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 11. SOFT DRINKS -->
                     <article class="menu-card" data-category="drinks">
@@ -438,13 +428,12 @@
                             <p>Refreshing drinks to complement your meal.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦1,000</span>
-                                <button class="add-to-cart-btn" type="button" data-price="1000">
+                                <button class="add-to-cart-btn" type="button" data-food="Soft Drinks" data-price="1000">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 12. OTHER ALCOHOLIC DRINKS -->
                     <article class="menu-card" data-category="drinks">
@@ -454,14 +443,15 @@
                         <div class="menu-card-content">
                             <span class="food-category">Drinks</span>
                             <h3>Other Alcoholic Drinks</h3>
-                            <p>Ask us about the available selections and sizes.</p>
+                            <p>Available alcoholic drinks.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                                <button class="add-to-cart-btn" type="button" data-food="Other Alcoholic Drinks" data-price="4500">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 13. YOGHURTS -->
                     <article class="menu-card" data-category="drinks">
@@ -474,13 +464,12 @@
                             <p>Enjoy a refreshing yoghurt drink.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦2,000</span>
-                                <button class="add-to-cart-btn" type="button" data-price="2000">
+                                <button class="add-to-cart-btn" type="button" data-food="Yoghurts" data-price="2000">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 14. YAM AND EGG -->
                     <article class="menu-card" data-category="breakfast">
@@ -493,13 +482,12 @@
                             <p>Yam served with freshly prepared egg sauce.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦3,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="3500">
+                                <button class="add-to-cart-btn" type="button" data-food="Yam and Egg" data-price="3500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 15. BREAD AND EGG -->
                     <article class="menu-card" data-category="breakfast">
@@ -512,13 +500,12 @@
                             <p>A simple and satisfying breakfast combination.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦2,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="2500">
+                                <button class="add-to-cart-btn" type="button" data-food="Bread and Egg" data-price="2500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 16. EBA AND EGUSI -->
                     <article class="menu-card" data-category="swallow">
@@ -531,13 +518,12 @@
                             <p>Traditional eba served with delicious egusi soup.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                <button class="add-to-cart-btn" type="button" data-food="Eba and Egusi Soup" data-price="4500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 17. SEMO AND EGUSI -->
                     <article class="menu-card" data-category="swallow">
@@ -550,13 +536,12 @@
                             <p>Soft semo served with rich egusi soup.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦4,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="4500">
+                                <button class="add-to-cart-btn" type="button" data-food="Semo and Egusi Soup" data-price="4500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 18. AMALA AND EFO RIRO -->
                     <article class="menu-card" data-category="swallow">
@@ -569,13 +554,12 @@
                             <p>Amala served with richly prepared efo riro.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦5,000</span>
-                                <button class="add-to-cart-btn" type="button" data-price="5000">
+                                <button class="add-to-cart-btn" type="button" data-food="Amala and Efo Riro" data-price="5000">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 19. CHINESE RICE AND CHICKEN -->
                     <article class="menu-card" data-category="special">
@@ -588,13 +572,12 @@
                             <p>Flavourful rice served with delicious chicken.</p>
                             <div class="menu-card-bottom">
                                 <span class="food-price">₦6,500</span>
-                                <button class="add-to-cart-btn" type="button" data-price="6500">
+                                <button class="add-to-cart-btn" type="button" data-food="Chinese Rice and Chicken" data-price="6500">
                                     <i class="fa-solid fa-plus"></i> Add to Cart
                                 </button>
                             </div>
                         </div>
                     </article>
-
 
                     <!-- 20. CAKES -->
                     <article class="menu-card" data-category="desserts">
@@ -604,10 +587,12 @@
                         <div class="menu-card-content">
                             <span class="food-category">Cakes & Desserts</span>
                             <h3>Cakes</h3>
-                            <p>Ask about available cakes and pricing.</p>
+                            <p>Delicious cakes for your special moments.</p>
                             <div class="menu-card-bottom">
-                                <span class="food-price">₦18,000</span>
-                                <a href="#contact" class="secondary-button price-request-button">Enquire</a>
+                                <span class="food-price">₦25,000</span>
+                                <button class="add-to-cart-btn" type="button" data-food="Cakes" data-price="25000">
+                                    <i class="fa-solid fa-plus"></i> Add to Cart
+                                </button>
                             </div>
                         </div>
                     </article>
@@ -622,7 +607,6 @@
 
             </div>
         </section>
-
 
         <!-- SPECIALS SECTION -->
         <section class="specials-section" id="specials">
@@ -656,7 +640,6 @@
 
             </div>
         </section>
-
 
         <!-- ABOUT SECTION -->
         <section class="about-section" id="about">
@@ -697,7 +680,6 @@
             </div>
         </section>
 
-
         <!-- GALLERY -->
         <section class="gallery-section" id="gallery">
             <div class="container">
@@ -737,7 +719,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- REVIEWS -->
         <section class="reviews-section" id="reviews">
@@ -792,7 +773,6 @@
 
             </div>
         </section>
-
 
         <!-- FAQ -->
         <section class="faq-section" id="faq">
@@ -850,7 +830,6 @@
             </div>
         </section>
 
-
         <!-- CONTACT -->
         <section class="contact-section" id="contact">
             <div class="container contact-container">
@@ -875,7 +854,6 @@
         </section>
 
     </main>
-
 
     <!-- FOOTER -->
     <footer class="site-footer">
@@ -944,7 +922,6 @@
         </div>
     </footer>
 
-
     <!-- FLOATING WHATSAPP -->
     <a
         href="#contact"
@@ -955,7 +932,6 @@
     >
         <i class="fa-brands fa-whatsapp"></i>
     </a>
-
 
     <!-- CART OVERLAY -->
     <div class="cart-overlay" id="cartOverlay">
@@ -1015,7 +991,6 @@
 
     </div>
 
-
     <!-- CHECKOUT OVERLAY -->
     <div class="checkout-overlay" id="checkoutOverlay">
 
@@ -1028,7 +1003,6 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
 
             <form id="checkoutForm">
 
@@ -1080,7 +1054,6 @@
                     ></textarea>
                 </div>
 
-
                 <!-- ORDER SUMMARY -->
                 <div class="checkout-order-summary">
 
@@ -1097,7 +1070,6 @@
 
                 </div>
 
-
                 <button
                     class="primary-button"
                     id="checkoutButton"
@@ -1113,7 +1085,6 @@
 
     </div>
 
-
     <!-- MOBILE CART BAR -->
     <button class="mobile-cart-button" id="mobileCartButton" type="button">
 
@@ -1128,7 +1099,6 @@
         <i class="fa-solid fa-arrow-right"></i>
 
     </button>
-
 
     <!-- MAIN JAVASCRIPT -->
     <script src="script.js"></script>
