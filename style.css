@@ -2211,13 +2211,13 @@ select:focus-visible {
     }
 
     .benefit-item {
-        gap: 9px;
+        gap: 10px;
     }
 
     .benefit-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 14px;
+        width: 39px;
+        height: 39px;
+        font-size: 15px;
         border-radius: 9px;
     }
 
@@ -2226,20 +2226,23 @@ select:focus-visible {
     }
 
     .benefit-item p {
-        font-size: 9px;
-        line-height: 1.5;
+        font-size: 8px;
     }
 
 
     /* SECTION HEADINGS */
 
     .section-heading {
-        margin-bottom: 32px;
+        margin-bottom: 35px;
+    }
+
+    .section-eyebrow {
+        font-size: 9px;
     }
 
     .section-heading h2,
     .about-content h2 {
-        font-size: 31px;
+        font-size: 30px;
     }
 
     .section-heading > p {
@@ -2250,18 +2253,18 @@ select:focus-visible {
     /* CATEGORIES */
 
     .categories-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
 
     .category-card {
-        height: 170px;
+        height: 175px;
         border-radius: 10px;
     }
 
     .category-overlay {
         bottom: 13px;
-        left: 12px;
+        left: 13px;
     }
 
     .category-overlay h3 {
@@ -2269,7 +2272,7 @@ select:focus-visible {
     }
 
     .category-overlay span {
-        font-size: 9px;
+        font-size: 8px;
     }
 
 
@@ -2281,7 +2284,7 @@ select:focus-visible {
     }
 
     .menu-search input {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .menu-filters {
@@ -2289,6 +2292,7 @@ select:focus-visible {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 10px;
+        margin-bottom: 25px;
         scrollbar-width: none;
     }
 
@@ -2297,10 +2301,9 @@ select:focus-visible {
     }
 
     .filter-btn {
-        white-space: nowrap;
         flex-shrink: 0;
+        padding: 9px 14px;
         font-size: 9px;
-        padding: 10px 14px;
     }
 
     .menu-grid {
@@ -2309,70 +2312,71 @@ select:focus-visible {
     }
 
     .food-image {
-        height: 145px;
+        height: 155px;
     }
 
     .food-info {
-        padding: 12px;
-        min-height: 190px;
+        padding: 13px;
+        min-height: 175px;
     }
 
     .food-category {
         font-size: 8px;
-        letter-spacing: 0.7px;
+        margin-bottom: 5px;
     }
 
     .food-info h3 {
         font-size: 15px;
-        line-height: 1.35;
     }
 
     .food-info > p {
         font-size: 9px;
-        line-height: 1.65;
-        margin-bottom: 12px;
+        line-height: 1.6;
+        margin-bottom: 13px;
     }
 
     .food-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 9px;
+        gap: 7px;
         padding-top: 11px;
     }
 
     .food-price {
-        font-size: 14px;
+        font-size: 12px;
     }
 
     .add-to-cart-btn {
-        width: 100%;
-        padding: 10px 5px;
-        font-size: 9px;
+        padding: 9px 8px;
+        font-size: 8px;
     }
 
     .food-tag {
-        top: 8px;
-        left: 8px;
+        top: 9px;
+        left: 9px;
         padding: 5px 7px;
         font-size: 7px;
     }
 
-    .menu-footer {
-        margin-top: 30px;
+    .menu-footer p,
+    .menu-footer a {
+        font-size: 10px;
     }
 
 
-    /* SPECIAL */
+    /* SPECIAL OFFER */
 
     .special-container {
         grid-template-columns: 1fr;
+        gap: 30px;
         padding-top: 60px;
         padding-bottom: 60px;
-        gap: 35px;
+    }
+
+    .special-content {
+        padding: 0;
     }
 
     .special-content h2 {
-        font-size: 39px;
+        font-size: 36px;
     }
 
     .special-content p {
@@ -2389,22 +2393,23 @@ select:focus-visible {
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 45px;
     }
 
     .about-image {
-        height: 320px;
+        height: 330px;
+        margin-right: 15px;
     }
 
     .about-image-caption {
-        right: 10px;
+        right: -15px;
         bottom: 15px;
         padding: 14px;
         max-width: 190px;
     }
 
     .about-image-caption span {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .about-content > p {
@@ -2412,7 +2417,7 @@ select:focus-visible {
     }
 
     .about-highlights div {
-        font-size: 11px;
+        font-size: 10px;
     }
 
 
@@ -2420,16 +2425,12 @@ select:focus-visible {
 
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 150px;
+        grid-auto-rows: 160px;
         gap: 10px;
     }
 
     .gallery-item:first-child {
-        grid-row: span 1;
-    }
-
-    .gallery-item {
-        border-radius: 8px;
+        grid-row: span 2;
     }
 
 
@@ -2437,11 +2438,15 @@ select:focus-visible {
 
     .reviews-grid {
         grid-template-columns: 1fr;
-        gap: 13px;
+        gap: 15px;
     }
 
     .review-card {
-        padding: 23px;
+        padding: 22px;
+    }
+
+    .review-card > p {
+        font-size: 11px;
     }
 
 
@@ -2453,6 +2458,7 @@ select:focus-visible {
 
     .faq-item summary {
         font-size: 11px;
+        padding: 16px 0;
     }
 
     .faq-item > p {
@@ -2463,11 +2469,11 @@ select:focus-visible {
     /* CONTACT */
 
     .contact-section {
-        padding: 75px 0;
+        padding: 70px 0;
     }
 
     .contact-container h2 {
-        font-size: 36px;
+        font-size: 35px;
     }
 
     .contact-container > p {
